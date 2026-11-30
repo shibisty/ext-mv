@@ -149,20 +149,20 @@
 - **Блок:** RPF с AES; ключи берутся из файлов пользователя, не распространяются.
 - **Осталось:** GTA IV (RSC5), RSC8 (Enhanced), RDR/Max Payne 3.
 
-### id Tech 1–4 — Quake, Q2, Q3, Doom 3, Quake 4, RTCW/ET, Hexen II — \[синт.\]
+### id Tech 2–4 — Quake, Quake II, Quake III, RTCW, ET, Doom 3, Quake 4 — \[подтв.\] (в gmv: `@gmvjs/idtech2/3/4`)
 
-- **Нет:** карты BSP (Q1 BSP29, Q2 BSP38, Q3 BSP46, Doom 3 `.proc`), `.shader` Quake III, теги MD3 и сборка игрока, `animation.cfg`, `.def` Doom 3, WAL и WAD, MDC/MDS/MDM, Doom 3 BFG, Hexen II (HMDL), Doom/Heretic/Hexen (WAD, спрайты, карты).
-- **Сложность:** L; BSP-карты дают много материала.
+- **Сделано (28.11.2026):** карты Quake BSP29/BSP2 (и rerelease, `.lit`) и Quake II IBSP38/QBSP (`.wal` или замены `.png`/`.tga`, флаги поверхностей, модели сущностей), Q3 IBSP 46/47 (патчи, лайтмапы из BSP или внешние `lm_NNNN.tga`, `.shader`), RTCW/ET и RealRTCW (MDC), Doom 3 / Quake 4 `.proc` с размещением моделей по `.map` и `.mtr`; MDL, MD2, MD3, MD5 + анимации. Проверено: e1m1, tim14, base1, q3dm17, escape1, oasis, mars_city1, airdefense1.
+- **Нет:** Doom 1/2 (WAD, rerelease `.kpf`), Wolfenstein 3D, DOOM 3 BFG `.resources`, RTCW MDS / ET MDM+MDX, теги MD3 и сборка игрока, модели сущностей по файлу (`.lwo`/`.ase`) в уровнях D3/Q4, небо Q2, Hexen II.
 - **id Tech 5+** (RAGE, Doom 2016/Eternal): мост через SAMUEL (OBJ/LWO).
 
-### HPL — Penumbra, Amnesia: TDD и AMFP — \[синт.\]
+### HPL — Penumbra, Amnesia: TDD и AMFP — \[подтв.\] (в gmv: `@gmvjs/hpl1`, `@gmvjs/hpl2`)
 
-- **Нет:** бинарный `.msh` (нужны образцы), карты и сущности (`.ent`, `.hpm`), HPL-архивы.
-- **Проверить:** разбор `.mat`, анимации Collada.
+- **HPL2 (Amnesia TDD, AMFP):** бинарный `.msh` v7 со скелетом, анимации `.anm`, карты `.map` (статика, сущности, плоскости, декали), `.ent`, `.mat`. Проверено: servant grunt, `00_rainy_hall`, `15_tesla_02`.
+- **HPL1 (Penumbra):** уровни Collada (`_room` / `_ref_` → `.ent`), `.mat`, Collada 1.3 нативно, остальные модели через assimp. Проверено: `level00_01_boat_cabin`.
+- **Нет:** свет, билборды, частицы; анимации персонажей Penumbra внутри уровней (нативный риг Collada — в патче 0.1.4, ещё не сведён).
 - **SOMA/HPL3:** открытых исходников нет, форматы неизвестны.
-- **Сложность:** M.
 
-### Unreal — UE1–5 — PSK/PSKX/PSA; UE2 нативно (Lineage II, проверено на игре)
+### Unreal — UE1–5 — \[подтв.\] нативно UE1–3 (в gmv: `@gmvjs/unreal2`, `@gmvjs/unreal3`), PSK/PSKX/PSA для остальных
 
 - **Lineage II / Unreal Engine 2 — нативно 🟡** (`engines/unreal/ue2pkg.ts`, `ue2tex.ts`, `ue2archive.ts`, `ue2mesh.ts`). Раскладки — по исходникам UModel (UEViewer) как справке, код свой.
   - Шифрование: UTF-16 «Lineage2VerNNN» (28 байт), дальше XOR одним байтом: Ver111 — 0xAC, Ver120/121 — байт из имени файла, восстанавливается как `первый байт ^ 0xC1` (сигнатура 0x9E2A83C1). Все смещения внутри — от конца 28-байтного заголовка. Ver41x (RSA) — понятная ошибка.
@@ -177,22 +177,20 @@
   - Проверено (Prelude): StaticMesh 4 016/4 016 (текстуры 17 750/17 808 секций), SkeletalMesh 993/993 (текстуры у 818; у 175 имена не по схеме); огр, голем, ящеролюды — Wait/Run/атака/смерть.
   - Карты `MAPS/xx_yy.unr` (`ue2map.ts`): акторы с флагом RF_HasStack — перед свойствами кадр состояния (CI Node, CI StateNode, u64 ProbeMask, i32 LatentAction, CI Offset, если Node ≠ 0). TerrainInfo: TerrainMap (G16 из `T_xx_yy.utx`, 256²), TerrainScale (у Prelude 128×128×76), Location — центр (тайл x_y: ((x−20)·32768 + 16384, (y−18)·32768 + 16384)); высота = Location.Z + (h − 32768)·Scale.Z/256; Layers[k] — структуры с тегами (Texture, AlphaMap, UScale, VScale); UV слоя = мир / (UScale · ширина текстуры) — **не сверено на игре**. StaticMeshActor: StaticMesh, Location, Rotation (оси FRotationMatrix), DrawScale, DrawScale3D, Skins. Всего на 115 картах 62 395 StaticMeshActor, 45 907 StaticMeshInstance (данные освещения), 2 974 Light. BSP (Model + Polys: FPoly = CI число вершин, Base, Normal, TextureU, TextureV, вершины, u32 флаги, CI Actor/Texture/ItemName/iLink/iBrushPoly, f32 LightMapScale; UPolys — i32 DbNum, DbMax) на проверенных картах — зона неба (купол, облака): не строится.
   - Нет: сборка персонажа игрока (лицо, волосы, доспехи — отдельные меши), `.u`, RSA (Ver41x), особые структуры поздних хроник (LineageWedges, лиц. ≥ 25).
-- **Нет:**
-  - нативные пакеты UE1 и UE3 (`.u`, `.upk`), карты UE2 (`.unr`);
-  - UE1 `.3d`;
-  - UE4/5: `.pak` (версии 8–11, AES, Oodle), IoStore (`.utoc`/`.ucas`), `.uasset`/`.uexp`/`.ubulk`;
-  - из PSK игнорируются нормали, доп. UV, цвета вершин, морфы.
-- **Игры:** Unreal, UT99/2003/2004, Deus Ex, Gears, Mass Effect 1–3, Borderlands, BioShock, Batman Arkham и др.
-- **Сложность:** XL; без образцов — только экспорт.
+- **UE1 нативно (ноябрь 2026):** Unreal Gold, UT99 — LodMesh/Mesh с вершинной анимацией, скины по умолчаниям классов из `System/*.u`, карты: BSP, акторы с мешами, мувер в первом ключе. Проверено: 395/395 и 551/551 мешей, 61/61 и 83/83 карты.
+- **UE2 нативно:** UT2004 (персонажи, оружие, техника, статика, карты с BSP, ландшафтом и акторами классов), Unreal II (карты, статика; персонажи и оружие в формате Golem `.gem`, наборы анимаций по скриптам, модульные персонажи). Проверено: 131/131 и 47/47 карт.
+- **UE3 нативно:** UT3 — сжатые (LZO) пакеты, персонажи из `DefaultCustomChar.ini` с командными скинами и оружием, AnimSet, карты (BSP, ландшафт, компоненты с архетипами). Проверено: 76/76 персонажей, 66/66 карт.
+- **Splinter Cell 1, Chaos Theory (+ Versus), Double Agent (мультиплеер)** — нативно, см. `claude/gmv-splinter-cell.md` и README `@gmvjs/unreal2`.
+- **Нет:** одиночная кампания Double Agent (потоки `.lin`/`.ulnc` без оглавления), SpeedTree в UT3, частицы; UE1 `.3d`; UE4/5: `.pak` (8–11, AES, Oodle), IoStore, `.uasset`; из PSK игнорируются нормали, доп. UV, цвета вершин, морфы.
+- **Игры через мост:** Deus Ex, Gears, Mass Effect 1–3, Borderlands, BioShock, Batman Arkham и др.
 
-### Splinter Cell: Blacklist (Ubisoft LEAD, наследник UE2.5) — исследование начато (04.11.2026)
+### Splinter Cell: Conviction и Blacklist (Ubisoft LEAD, наследник UE2.5) — \[подтв.\] (в gmv: `@gmvjs/unreal2/splinter-cell-conviction`, `…/splinter-cell-blacklist`)
 
-- Папка: `src/SYSTEM/UMDs/*.umd` (877), `*.ass` + `*.asstrm` (47 + 45, ~12 ГБ), `src/SYSTEM/*.umd` (локализация, общие пакеты).
-- **EPCK** (все три вида): «EPCK», u32 размер страницы (0x20000), u32 размер распакованного, u32, u8 флаги (0x80 — таблица страниц сжата, 0x30 — CRC, 0x01 — zlib), при 0x80: i32 пропуск, i32 размер таблицы, i32 сжатый размер (0 — не сжата), таблица: CI число страниц, на страницу CI сжатый размер (0 — страница хранится как есть), u8 флаги, [CRC u32 ×2]. Страницы — с 17 + пропуск + 12. Сверено с UModel (`UnUbisoft.cpp`, Splinter Cell: Conviction).
-- **UMD** (распакованный): FString версии («SC6_pcbranch_V2423.0_…»), TArray записей {u32 id, FString короткое имя, FString путь, CI размер файла} (в отличие от Conviction id — первым полем такой же), TArray списков кусков {u32 id, TArray {CI смещение в файле, CI смещение в данных, CI размер}}; данные — с выравнивания 0x20000, **без** XOR 0xB7 (у Conviction — с XOR). Пакеты собираются из кусков, но в UMD лежат только заголовок, таблицы и начала объектов (StaticMesh 144 670 байт — есть 26 400).
-- **Пакеты** (v102, лицензиат 116): заголовок — тег, версия, флаги, u32, NameCount, NameOffset, ExportCount, ExportOffset, ImportCount, ImportOffset, ExtraNameCount, ExtraNameOffset, …; имя — u32 флаги + CI длина + символы (без нуля); импорт — 4 × i32 (пакет класса, класс, outer, имя); экспорт — CI класс, CI родитель, i32 outer, i32 имя, u32 флаги, u32, CI размер, CI смещение. Классы мешей: StaticMesh + LeadMesh (+ CollisionShape), материалы LeadMaterial (SCX_basic_material…).
-- `.ass` — не пакеты: поток записей с хешами типов/полей (d1303eac, bea9247b, cc69a92d…) и сырые данные (DXT-блоки); `.asstrm` — потоковые данные (мипы). Имена объектов в них не встречаются — связь объекта пакета с данными в `.ass` ещё не найдена.
-- Дальше: разобрать сериализацию начала StaticMesh/LeadMesh (в начале рамки float, затем упакованный поток), найти ссылки в `.ass`; текстуры — LeadMaterial → данные в `.ass/.asstrm`.
+- **Контейнеры:** EPCK `.umd` (страницы LZX Xbox 360 даже на PC), разреженные пакеты собираются из всех открытых контейнеров; у Blacklist данные без XOR, контейнер — журнал записи (поздние куски перекрывают ранние), `PEC-*.umd` хранятся несжатыми.
+- **Conviction:** статика (`LeadMesh`), текстуры уровней из `.ass` через `LeadMaterial`, персонажи со скелетом и анимациями `AnimationsBundle`, NPC в сборе по `LegoPreset`, карты со всеми акторами, NPC и первой волной спаунеров. Проверено: 24/24 карты, 713/713 персонажей, 647/647 пресетов.
+- **Blacklist (30.11.2026):** пакеты v102; геометрия и текстуры в `.ass` уровня, ресурс находится по CRC-32 пути объекта «пакет.группа.имя»; статика и карты (439 частей уровней, ~133 000 объектов), персонажи и снаряжение (542/542), анимации из бандлов со сжатыми LZX клипами (имён нет — «папка/хеш»).
+- **Нет:** у Blacklist ~20 % клипов с другой упаковкой поворотов (блок типа 11), уровень кампании целиком из частей, мипы высокого разрешения из `.asstrm`, сборка персонажа из частей; клипы камер Conviction.
+- Подробности форматов: `claude/gmv-splinter-cell.md` (проект) и README `@gmvjs/unreal2`.
 
 ### Valve — \[синт.\]
 
