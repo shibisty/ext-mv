@@ -32,7 +32,7 @@ export function createStartScreen(root: HTMLElement, grid: HTMLElement, filter: 
         ttl.textContent = x.title;
         if (g.status && g.status !== 'stable') { const s = document.createElement('span'); s.className = 'badge'; s.textContent = t(g.status === 'beta' ? 'badge.beta' : 'badge.bridge'); ttl.append(s); }
         const sub = document.createElement('small');
-        sub.textContent = g.id === last ? t('start.last') : x.hint.split(/[.;]/)[0]!.slice(0, 80);
+        sub.textContent = g.id === last ? t('start.last') : x.hint.split(/[.;](?=\s|$)/)[0]!.slice(0, 80);
         b.append(ttl, sub);
         b.onclick = () => onPick(g.id);
         box.append(b);
