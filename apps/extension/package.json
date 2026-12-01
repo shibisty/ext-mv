@@ -11,9 +11,9 @@
     "e2e:install": "playwright-core install chromium"
   },
   "dependencies": {
-    "@gmvjs/all": "^0.1.5",
+    "@gmvjs/all": "^0.1.8",
     "@gmvjs/assimp": "^0.1.2",
-    "@gmvjs/core": "^0.1.4",
+    "@gmvjs/core": "^0.1.6",
     "@gmvjs/renderer": "^0.1.3",
     "@gmvjs/xray-v1": "^0.1.2"
   },
