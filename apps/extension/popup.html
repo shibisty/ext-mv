@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="dark">
 <style>html,body{background:#1e2227}</style>
 <link rel="stylesheet" href="./src/mini/mini.css">
+<link rel="stylesheet" href="./src/shared/a11y.css">
 </head>
 <!-- быстрый просмотр: та же страница в попапе и в боковой панели (src/mini/main.ts), различается data-view -->
 <body data-view="popup">
@@ -18,7 +19,7 @@
 </header>
 <div id="readAs" class="readas" data-i-title="mini.readAs.t" hidden></div>
 <main id="stage">
-  <canvas id="gl"></canvas>
+  <canvas id="gl" tabindex="0" role="img" data-i-aria="a11y.canvas" aria-label="3D view"></canvas>
   <div id="empty">
     <b data-i="mini.popup.head">Откройте модель, карту или архив игры</b>
     <small data-i="mini.drop.hint"></small>

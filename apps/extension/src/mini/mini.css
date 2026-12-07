@@ -6,7 +6,7 @@
   --status:#9fb0c0;--err:#ff8080;--drop:#2f6fb5aa;
 }
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font:13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--text);font:calc(13px * var(--fs,1))/1.35 system-ui,-apple-system,"Segoe UI",sans-serif}
 body{display:flex;flex-direction:column;height:100vh;overflow:hidden}
 body[data-view="popup"]{width:440px;height:540px}
 
@@ -19,22 +19,22 @@ button.primary{background:var(--accent);border-color:var(--accent-border)}
 button[hidden],select[hidden],#list[hidden]{display:none}
 
 /* «Читать как»: файл подходит нескольким играм — переключатели */
-.readas{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:4px 6px;background:var(--panel);border-bottom:1px solid var(--border);font-size:12px}
+.readas{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:4px 6px;background:var(--panel);border-bottom:1px solid var(--border);font-size:calc(12px * var(--fs,1))}
 .readas[hidden]{display:none}
 .readas span{color:var(--muted);margin-right:2px}
-.readas button{padding:1px 8px;border-radius:10px;font-size:12px}
+.readas button{padding:1px 8px;border-radius:10px;font-size:calc(12px * var(--fs,1))}
 .readas button.on{background:var(--accent);border-color:var(--accent-border)}
 #empty .resume{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #stage{position:relative;flex:1;min-height:0}
 canvas{display:block;width:100%;height:100%;touch-action:none}
 #empty{position:absolute;inset:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;
   border:2px dashed var(--border);border-radius:8px;padding:16px;color:var(--muted)}
-#empty b{color:var(--text);font-size:15px}
+#empty b{color:var(--text);font-size:calc(15px * var(--fs,1))}
 #empty .note:empty{display:none}
 #empty .note{color:#e0b070}
 body.loaded #empty{display:none}
 .fit{position:absolute;right:8px;top:8px;opacity:.85}
-#drop{display:none;position:absolute;inset:0;background:var(--drop);align-items:center;justify-content:center;font-size:18px;z-index:5;pointer-events:none}
+#drop{display:none;position:absolute;inset:0;background:var(--drop);align-items:center;justify-content:center;font-size:calc(18px * var(--fs,1));z-index:5;pointer-events:none}
 #drop.on{display:flex}
 
 #list{display:flex;flex-direction:column;gap:4px;padding:6px;border-top:1px solid var(--border);background:var(--panel)}

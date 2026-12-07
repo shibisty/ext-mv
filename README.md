@@ -103,6 +103,7 @@ Each engine declares its own export targets and settings; the export dialog show
 | Interface in 52 languages, switchable on the fly | 🟡 | The default follows the browser language (pt-BR / pt-PT, es / es-419, zh-CN / zh-TW and RTL Arabic, Hebrew, Persian included); the store listing has 55 locales. Game names, format hints and session messages come from the library, which knows English and Russian only, so other languages show them in English; model details and format error messages are still Russian only. Translations other than English and Russian were not reviewed by native speakers |
 | Quick view: popup and side panel | ✅ | Open or drop files and rotate the model or map in a small window, pick an animation, choose a model from a dropped folder or archive. The popup closes when focus leaves it, so dropping files works in the side panel; in Firefox the file dialog closes the popup too, so there “Open” leads to the side panel |
 | Opened resources survive switching popup → side panel → tab | ✅ | Kept in the extension's IndexedDB: in Chromium as file and folder handles (nothing is copied; the browser may ask to confirm access again), elsewhere as file copies up to 64 MB in total. Reopening the popup brings back the last model; a big game folder is reopened on a click. ✕ closes everything and starts over |
+| Accessibility settings and a guided tour | ✅ | **Accessibility** button (top bar and start screen): text size up to 175 %, high contrast, a more readable font, reduced motion, a prominent keyboard focus outline, mouse sensitivity and vertical inversion; defaults follow the system (reduced motion, more contrast); the popup and side panel use the same settings. The 3D view takes keyboard focus: arrows rotate, + / − zoom, Home shows the whole model. On first install the viewer opens with these settings, then a 10-step tour of the window (→ / Enter next, ← back, Esc to end) |
 | Light theme | ⬜ | |
 | Large open levels (5–10 M triangles) | 🟡 | Work but are heavy. Level geometry is merged per material in one pass with no bone/weight data for static meshes; models use their near LOD only (Survarium: by the model's own LOD list); Survarium grass uses its far LOD and is thinned out above 1.5 M triangles. Splitting levels into chunks with view culling — planned |
 
@@ -155,6 +156,7 @@ e2e tests need Playwright's Chromium matching the project's `playwright-core` (o
 5. **Export…** lists where the opened model can go, with settings for each target.
 6. If loading fails, "Copy diagnostics" puts the format, signature and a hex dump of the header on the clipboard.
 7. **Language:** the selector on the start screen and in the top bar lists 52 languages by their own names; the quick view follows the same choice.
+8. **Accessibility:** the button at the top (and on the start screen) sets text size, contrast, font, motion, focus outline and mouse sensitivity, and replays the tour of the window. With the keyboard: Tab to the 3D view, then arrows rotate, + / − zoom, Home shows the whole model, Shift for bigger steps.
 
 Game assets and encryption keys are never bundled: the viewer works only with files you already have.
 

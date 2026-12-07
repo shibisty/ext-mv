@@ -13,6 +13,13 @@ import { createExportDialog } from './export-dialog';
 import { createLayers } from './layers';
 import { createStartScreen } from './start';
 import { applyDom, initLang, onLangChange, setLang, t } from './i18n';
+import { applySettings, attachCameraSettings, cameraKey, loadSettings } from '../shared/a11y';
+import { createA11yDialog, wantsWelcome } from './a11y-dialog';
+import { createTour } from './tour';
+
+// специальные возможности — до всего остального, чтобы окно сразу открылось с нужным размером текста и контрастом
+const a11yInitial = loadSettings();
+applySettings(a11yInitial);
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string): T => {
   const el = document.getElementById(id);
@@ -67,6 +74,9 @@ try {
   throw e;
 }
 $('ver').textContent = appVersion ? 'v' + appVersion : '';
+// мышь: чувствительность и инверсия из настроек; клавиатура: стрелки, + / −, Home, когда холст в фокусе
+attachCameraSettings(viewer, () => a11yInitial);
+$<HTMLCanvasElement>('gl').addEventListener('keydown', (e) => { if (!e.ctrlKey && !e.metaKey && !e.altKey && cameraKey(viewer, e)) { e.preventDefault(); flySpeedLabel(); } });
 // для автотестов и отладки из консоли
 (globalThis as unknown as { __gmvViewer: ModelViewer }).__gmvViewer = viewer;
 session.on('status', ({ text, error }) => {
@@ -84,6 +94,18 @@ function enterViewer(): void {
   $('app').hidden = false;
 }
 button('btnGame').onclick = () => start.show(session.preset.id, true);
+
+// ---------- специальные возможности и тур по окну ----------
+// тур идёт по окну просмотра: со стартового окна оно открывается на время тура, потом стартовое возвращается
+let tourFromStart = false;
+const tour = createTour(() => { if (tourFromStart) start.show(prefGet(PREF_KEY)); tourFromStart = false; });
+const a11yDialog = createA11yDialog(a11yInitial, () => {
+  tourFromStart = start.visible;
+  if (tourFromStart) enterViewer();
+  requestAnimationFrame(() => tour.start());
+});
+button('btnA11y').onclick = () => a11yDialog.open();
+button('btnA11yStart').onclick = () => a11yDialog.open();
 
 function applyPreset(p: GamePreset): void {
   const ui = p.ui ?? {}, exts = session.modelExtensions, motionExts = registry.presetMotionExtensions(p), x = presetText(p);
@@ -749,3 +771,8 @@ if (handoff) {
     };
   } else await restoreWorkspace(handoff);
 } else start.show(prefGet(PREF_KEY));
+// первая установка (фон открывает viewer.html?welcome): сначала настройки доступности, затем тур
+if (wantsWelcome()) {
+  history.replaceState(null, '', location.pathname);
+  a11yDialog.open(true);
+}

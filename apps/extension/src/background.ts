@@ -4,7 +4,9 @@ interface FirefoxSidebar { sidebarAction?: { open(): Promise<void> } }
 
 const msg = (k: string, fallback: string) => chrome.i18n?.getMessage(k) || fallback;
 
-chrome.runtime.onInstalled.addListener(() => {
+chrome.runtime.onInstalled.addListener((details) => {
+  // первая установка: просмотрщик с приветствием — настройки специальных возможностей и тур по окну
+  if (details.reason === 'install') void chrome.tabs.create({ url: chrome.runtime.getURL('viewer.html?welcome') });
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({ id: 'gmv-full', title: msg('menuFull', 'Open full viewer in a tab'), contexts: ['action'] });
     chrome.contextMenus.create({ id: 'gmv-side', title: msg('menuSide', 'Open side panel'), contexts: ['action'] });

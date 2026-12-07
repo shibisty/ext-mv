@@ -1,0 +1,26 @@
+/* Специальные возможности (shared/a11y.ts): классы на <html>. Общие для просмотрщика, попапа и боковой панели. */
+
+/* рамка фокуса с клавиатуры — всегда видна, у всех элементов */
+:focus-visible{outline:2px solid var(--accent-border);outline-offset:1px}
+html.fr :focus-visible{outline:3px solid #ffd400!important;outline-offset:2px!important;box-shadow:0 0 0 5px #000!important}
+
+/* высокая контрастность: чёрный фон, белый текст, жёлтые акценты и рамки */
+html.hc{
+  --bg:#000;--panel:#000;--panel2:#0b0b0b;--border:#fff;--text:#fff;--muted:#e6e6e6;--hint:#e6e6e6;
+  --btn:#000;--btn-hover:#262626;--btn-border:#fff;--accent:#0a3d91;--accent-border:#ffd400;--sel:#ffd400;
+  --status:#fff;--err:#ff6b6b;--ok:#7dff8a;--bad:#ffd400;--info:#fff;--drop:#0a3d91dd;
+}
+html.hc button,html.hc select,html.hc input{border-width:2px}
+html.hc .seg.on,html.hc .primary,html.hc .card.last,html.hc .target.on{border-color:#ffd400;color:#fff}
+html.hc .badge{background:#ffd400;color:#000}
+html.hc a{color:#7fd0ff}
+html.hc dialog::backdrop{background:#000c}
+
+/* удобочитаемый шрифт: крупные открытые формы, немного разрядки */
+html.rf body,html.rf button,html.rf select,html.rf input{font-family:Verdana,"Atkinson Hyperlegible",Tahoma,"Segoe UI",sans-serif;letter-spacing:.02em}
+
+/* меньше движения: без переходов, анимаций и плавной прокрутки */
+html.rm *,html.rm *::before,html.rm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+
+/* только для экранных дикторов */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

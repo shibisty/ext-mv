@@ -8,6 +8,7 @@ import { configureAssimp } from '@gmvjs/assimp';
 import { ModelViewer } from '@gmvjs/renderer';
 import { attachDrop, type DropResult } from '../viewer/drop';
 import { applyDom, initLang, onLangChange, t } from '../viewer/i18n';
+import { applySettings, attachCameraSettings, cameraKey, loadSettings } from '../shared/a11y';
 import { hasSidePanel, isFirefox, openSidePanel, viewerUrl } from '../shared/ext';
 import { bestPreset, isModelLike, readOptions } from '../shared/detect';
 import {
@@ -24,6 +25,9 @@ const prefGet = (k: string): string | null => { try { return localStorage.getIte
 const prefSet = (k: string, v: string): void => { try { localStorage.setItem(k, v); } catch { /* приватный режим */ } };
 // те же ключи, что у полного просмотрщика: язык и последняя игра общие
 const PREF_KEY = 'fmt', AUTO_KEY = 'auto';
+// специальные возможности (настраиваются в полном просмотрщике): размер текста, контраст, шрифт, движение, мышь
+const a11y = loadSettings();
+applySettings(a11y);
 await initLang(prefGet('lang'));
 
 const view = document.body.dataset.view === 'popup' ? 'popup' : 'side';
@@ -49,6 +53,8 @@ try {
   throw e;
 }
 (globalThis as unknown as { __gmvViewer: ModelViewer }).__gmvViewer = viewer;
+attachCameraSettings(viewer, () => a11y);
+$<HTMLCanvasElement>('gl').addEventListener('keydown', (e) => { if (!e.ctrlKey && !e.metaKey && !e.altKey && cameraKey(viewer, e)) e.preventDefault(); });
 
 // ---------- рабочий набор: что открыто (переживает закрытие попапа и переход в другое окно) ----------
 let ws: Workspace = { at: 0, preset: session.preset.id, auto: true, sources: [], skipped: [] };

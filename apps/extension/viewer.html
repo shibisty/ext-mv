@@ -6,12 +6,13 @@
 <meta name="color-scheme" content="dark">
 <style>html,body{background:#1e2227}</style>
 <link rel="stylesheet" href="./src/viewer/viewer.css">
+<link rel="stylesheet" href="./src/shared/a11y.css">
 </head>
 <body>
 <!-- стартовое окно: выбор игры или формата -->
 <div id="start">
   <div class="start-box">
-    <div class="start-tools"><select class="lang" aria-label="Language"><option value="ru">Русский</option><option value="en">English</option></select><button id="btnBack" hidden data-i="start.back" data-i-title="start.back.t" title="Вернуться к просмотру без смены игры (Esc)">Назад к просмотру ▸</button></div>
+    <div class="start-tools"><button id="btnA11yStart" class="a11y-btn" data-i="a11y.btn" data-i-title="a11y.btn.t" title="Специальные возможности и тур по окну">Доступность</button><select class="lang" aria-label="Language"><option value="ru">Русский</option><option value="en">English</option></select><button id="btnBack" hidden data-i="start.back" data-i-title="start.back.t" title="Вернуться к просмотру без смены игры (Esc)">Назад к просмотру ▸</button></div>
     <h1>Game Model Viewer <small id="ver"></small></h1>
     <p class="hint" data-i="start.intro">Выберите игру или формат. Можно сразу перетащить в окно файлы модели или папку игры — игра определится сама.</p>
     <input id="gameFilter" type="search" data-i-ph="start.search" placeholder="Поиск игры или формата" autocomplete="off">
@@ -58,6 +59,7 @@
       </div>
     </div>
     <span class="spacer"></span>
+    <button id="btnA11y" class="a11y-btn" data-i="a11y.btn" data-i-title="a11y.btn.t" title="Специальные возможности и тур по окну">Доступность</button>
     <select class="lang" aria-label="Language"><option value="ru">RU</option><option value="en">EN</option></select>
     <button id="btnInfo" aria-expanded="false" data-i="top.info" data-i-title="top.info.t" title="Сведения о модели">Сведения</button>
     <button id="btnExport" class="primary" data-i="top.export" data-i-title="top.export.t" title="Выгрузить модель или уровень в формат другой игры или редактора">Экспорт…</button>
@@ -84,7 +86,7 @@
   </aside>
 
   <main>
-    <canvas id="gl"></canvas>
+    <canvas id="gl" tabindex="0" role="img" data-i-aria="a11y.canvas" aria-label="Окно просмотра 3D. Стрелки — поворот, плюс и минус — масштаб, Home — показать модель целиком"></canvas>
     <div id="selInfo" class="sel" hidden></div>
     <div id="progress" role="progressbar" aria-live="polite" hidden><span id="progressText"></span><div class="bar"><i id="progressFill"></i></div></div>
     <div id="drop" data-i="drop">Отпустите файлы или папку</div>
@@ -113,7 +115,7 @@
         <label class="rng"><span data-i="anim.aimY">↕</span> <input id="rngAimY" type="range" min="-100" max="100" value="0"></label>
       </div>
       <div class="row">
-        <button id="btnPlay">⏸</button>
+        <button id="btnPlay" data-i-aria="anim.play" aria-label="Воспроизведение / пауза">⏸</button>
         <input id="rngTime" type="range" min="0" max="1000" value="0">
         <span id="lblTime" class="muted">0.00 / 0.00</span>
       </div>
@@ -142,6 +144,34 @@
     <footer><span id="expStatus" class="muted"></span><span class="spacer"></span><button value="close" data-i="exp.close">Закрыть</button><button id="btnExpRun" class="primary" value="" type="button" data-i="exp.run">Экспортировать</button></footer>
   </form>
 </dialog>
+
+<dialog id="dlgA11y" aria-labelledby="a11yTitle">
+  <form method="dialog" class="dlg">
+    <header><h2 id="a11yTitle" data-i="a11y.title">Специальные возможности</h2><button value="close" class="x" data-i-title="exp.close" title="Закрыть">✕</button></header>
+    <div class="a11y-body">
+      <p id="a11yIntro" class="hint" data-i="a11y.intro">Настройте окно под себя. Изменить это можно в любой момент кнопкой «Доступность» вверху.</p>
+      <label class="a11y-row"><span data-i="a11y.lang">Язык</span> <select class="lang" aria-label="Language"><option value="ru">Русский</option><option value="en">English</option></select></label>
+      <label class="a11y-row"><span data-i="a11y.scale">Размер текста</span> <select id="a11yScale"><option value="1">100 %</option><option value="1.15">115 %</option><option value="1.3">130 %</option><option value="1.5">150 %</option><option value="1.75">175 %</option></select></label>
+      <label class="cb"><input type="checkbox" id="a11yContrast"> <span data-i="a11y.contrast">Высокая контрастность</span></label>
+      <label class="cb"><input type="checkbox" id="a11yFont"> <span data-i="a11y.font">Удобочитаемый шрифт</span></label>
+      <label class="cb"><input type="checkbox" id="a11yMotion"> <span data-i="a11y.motion">Меньше движения (без анимаций интерфейса)</span></label>
+      <label class="cb"><input type="checkbox" id="a11yFocus"> <span data-i="a11y.focus">Заметная рамка фокуса клавиатуры</span></label>
+      <label class="a11y-row rng"><span data-i="a11y.sens">Чувствительность мыши</span> <input type="range" id="a11ySens" min="0.25" max="2" step="0.05" value="1"> <output id="a11ySensVal">1.00×</output></label>
+      <label class="cb"><input type="checkbox" id="a11yInvY"> <span data-i="a11y.invY">Инвертировать мышь по вертикали</span></label>
+      <p class="hint" data-i="a11y.keys">Клавиатура: Tab — переход к окну просмотра, стрелки — поворот, + и − — масштаб, Home — вся модель, Shift — быстрее.</p>
+    </div>
+    <footer><button id="btnA11yTour" type="button" data-i="a11y.tour">Показать тур по окну</button><span class="spacer"></span><button id="btnA11ySkip" value="close" hidden data-i="a11y.skip">Пропустить</button><button id="btnA11yDone" value="close" class="primary" data-i="a11y.done">Готово</button></footer>
+  </form>
+</dialog>
+
+<div id="tour" hidden>
+  <div id="tourHole"></div>
+  <div id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourText" tabindex="-1">
+    <div class="tour-head"><b id="tourTitle"></b><span id="tourStep" class="muted"></span></div>
+    <p id="tourText"></p>
+    <div class="tour-foot"><button id="tourClose" type="button" data-i="tour.close">Закончить</button><span class="spacer"></span><button id="tourBack" type="button" data-i="tour.back">← Назад</button><button id="tourNext" type="button" class="primary" data-i="tour.next">Далее →</button></div>
+  </div>
+</div>
 
 <input type="file" id="fileModel" hidden>
 <input type="file" id="fileArch" hidden multiple>
