@@ -628,11 +628,30 @@ const layers = createLayers($('layers'), {
 
 // ---------- архивы и ресурсы ----------
 let texturesAdded = false; // открыты текстуры вне архивов — тоже повод для «Очистить»
+let measureCanvas: HTMLCanvasElement | undefined;
+/** Общая папка путей ("a/b/" для "a/b/c", "a/b/d/e"); пустая, если её нет. */
+function commonDir(paths: readonly string[]): string {
+  let p = paths[0] ?? '';
+  for (const x of paths) { while (p && !x.startsWith(p)) p = p.slice(0, p.length - 1); if (!p) break; }
+  const k = p.lastIndexOf('/');
+  return k < 0 ? '' : p.slice(0, k + 1);
+}
 function refreshArchList(): void {
   const sel = select('archList'), { items, total } = session.archiveModels(input('archFilter').value);
   sel.textContent = '';
   archItems = items;
-  items.forEach((it, i) => { const o = document.createElement('option'); o.value = String(i); o.textContent = it.entry.path; o.title = it.entry.path; sel.append(o); });
+  // общая для всех строк папка (корень распакованного билда и т. п.) не повторяется в каждой строке — она в подсказке
+  const paths = items.map((it) => it.entry.path), cut = items.length > 1 ? commonDir(paths) : '';
+  items.forEach((it, i) => { const o = document.createElement('option'); o.value = String(i); o.textContent = it.entry.path.slice(cut.length); o.title = it.entry.path; sel.append(o); });
+  // список без своей прокрутки (все строки видны), прокручивает обёртка #archBox — по вертикали и горизонтали
+  sel.size = Math.max(2, items.length);
+  // ширина по самой длинной строке: у списка-select max-content не учитывает строки
+  const cs = getComputedStyle(sel), ctx = (measureCanvas ??= document.createElement('canvas')).getContext('2d');
+  let w = 0;
+  if (ctx) { ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; for (const o of sel.options) w = Math.max(w, ctx.measureText(o.text).width); }
+  sel.style.width = w ? `${Math.ceil(w) + 24}px` : '';
+  sel.title = cut ? cut + '…' : '';
+  $('archBox').scrollTop = 0; $('archBox').scrollLeft = 0;
   $('archInfo').textContent = session.archives.length ? t('left.archInfo', { a: session.archives.length, n: total }) + (items.length >= 400 ? t('left.shown400') : '') : '';
   button('btnClear').disabled = !session.archives.length && !texturesAdded;
 }
@@ -644,6 +663,14 @@ button('btnClear').onclick = () => {
   refreshArchList();
 };
 input('archFilter').oninput = refreshArchList;
+// стрелки в списке: держать выбранную строку в видимой части обёртки (сам список не прокручивается)
+select('archList').addEventListener('keyup', () => {
+  const sel = select('archList'), box = $('archBox'), i = sel.selectedIndex;
+  if (i < 0 || !sel.options.length) return;
+  const row = sel.scrollHeight / sel.options.length, top = sel.offsetTop + i * row;
+  if (top < box.scrollTop) box.scrollTop = top;
+  else if (top + row > box.scrollTop + box.clientHeight) box.scrollTop = top + row - box.clientHeight;
+});
 select('archList').onchange = (e) => {
   const it = archItems[+(e.target as HTMLSelectElement).value];
   if (it) void session.openEntry(it);
