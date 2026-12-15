@@ -208,5 +208,21 @@
 "tour.export": "Info und Export",
 "tour.export.t": "„{info}“ zeigt Details zum Modell; „{export}“ speichert es im Format eines anderen Spiels oder Editors.",
 "tour.a11y": "Barrierefreiheit",
-"tour.a11y.t": "Textgröße, Kontrast, Schrift, Maus — und diese Tour noch einmal. Viel Spaß beim Ansehen!"
+"tour.a11y.t": "Textgröße, Kontrast, Schrift, Maus — und diese Tour noch einmal. Viel Spaß beim Ansehen!",
+"left.disc": "Image / Installer…",
+"left.disc.t": "Disc-Image (ISO, BIN/CUE, Xbox) oder Spielarchiv (ZIP) – wird wie ein Spielordner geöffnet",
+"left.mode": "Anzeige der Ressourcenliste",
+"left.modeModels": "Modelle",
+"left.modeAll": "Alle Dateien",
+"left.modeAll.t": "Alle Dateien geöffneter Images, Archive und Ordner – ansehen und entpacken",
+"left.listAll": "Alle Dateien in geöffneten Images, Archiven und Ordnern",
+"left.allInfo": "{a} Arch. · {n} Dateien · {size}",
+"left.shownN": " ({n} angezeigt)",
+"left.save": "Datei speichern",
+"left.save.t": "Ausgewählte Datei speichern",
+"left.extract": "Alle entpacken ({n})",
+"left.extract.t": "Alle gelisteten Dateien in einen Ordner speichern (oder als ein ZIP)",
+"status.notModel": "{name} · {size} – kein Modell; „Datei speichern“ entpackt sie",
+"status.extracted": "Entpackte Dateien: {n}",
+"progress.extract": "Entpacken: {name}"
 }

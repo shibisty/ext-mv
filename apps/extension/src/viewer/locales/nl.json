@@ -208,5 +208,21 @@
 "tour.export": "Info en export",
 "tour.export.t": "‘{info}’ toont details van het model; ‘{export}’ slaat het op in het formaat van een ander spel of editor.",
 "tour.a11y": "Toegankelijkheid",
-"tour.a11y.t": "Tekstgrootte, contrast, lettertype, muis — en deze rondleiding opnieuw. Veel kijkplezier!"
+"tour.a11y.t": "Tekstgrootte, contrast, lettertype, muis — en deze rondleiding opnieuw. Veel kijkplezier!",
+"left.disc": "Image / installer…",
+"left.disc.t": "Schijfimage (ISO, BIN/CUE, Xbox) of spelarchief (ZIP): opent als spelmap",
+"left.mode": "Wat de bronnenlijst toont",
+"left.modeModels": "Modellen",
+"left.modeAll": "Alle bestanden",
+"left.modeAll.t": "Alle bestanden van geopende images, archieven en mappen: bekijken en uitpakken",
+"left.listAll": "Alle bestanden in geopende images, archieven en mappen",
+"left.allInfo": "{a} arch. · {n} bestanden · {size}",
+"left.shownN": " ({n} getoond)",
+"left.save": "Bestand opslaan",
+"left.save.t": "Geselecteerd bestand opslaan",
+"left.extract": "Alles uitpakken ({n})",
+"left.extract.t": "Alle getoonde bestanden in een map opslaan (of als één ZIP)",
+"status.notModel": "{name} · {size}: geen model; „Bestand opslaan” pakt het uit",
+"status.extracted": "Uitgepakte bestanden: {n}",
+"progress.extract": "Uitpakken: {name}"
 }

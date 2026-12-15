@@ -208,5 +208,21 @@
 "tour.export": "Bilgi ve dışa aktarma",
 "tour.export.t": "“{info}” model ayrıntılarını gösterir; “{export}” onu başka bir oyunun veya düzenleyicinin biçiminde kaydeder.",
 "tour.a11y": "Erişilebilirlik",
-"tour.a11y.t": "Metin boyutu, karşıtlık, yazı tipi, fare — ve bu tur yeniden. İyi incelemeler!"
+"tour.a11y.t": "Metin boyutu, karşıtlık, yazı tipi, fare — ve bu tur yeniden. İyi incelemeler!",
+"left.disc": "Kalıp / yükleyici…",
+"left.disc.t": "Disk kalıbı (ISO, BIN/CUE, Xbox) veya oyun arşivi (ZIP): oyun klasörü gibi açılır",
+"left.mode": "Kaynak listesinin gösterdiği",
+"left.modeModels": "Modeller",
+"left.modeAll": "Tüm dosyalar",
+"left.modeAll.t": "Açık kalıpların, arşivlerin ve klasörlerin tüm dosyaları: göz at ve çıkar",
+"left.listAll": "Açık kalıplardaki, arşivlerdeki ve klasörlerdeki tüm dosyalar",
+"left.allInfo": "{a} arş. · {n} dosya · {size}",
+"left.shownN": " ({n} gösteriliyor)",
+"left.save": "Dosyayı kaydet",
+"left.save.t": "Seçili dosyayı kaydet",
+"left.extract": "Tümünü çıkar ({n})",
+"left.extract.t": "Listelenen tüm dosyaları bir klasöre (veya tek bir ZIP olarak) kaydet",
+"status.notModel": "{name} · {size}: model değil; “Dosyayı kaydet” onu çıkarır",
+"status.extracted": "Çıkarılan dosya: {n}",
+"progress.extract": "Çıkarılıyor: {name}"
 }

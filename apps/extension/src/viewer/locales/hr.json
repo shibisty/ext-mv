@@ -208,5 +208,21 @@
 "tour.export": "Podaci i izvoz",
 "tour.export.t": "„{info}” prikazuje podatke o modelu; „{export}” ga sprema u formatu druge igre ili uređivača.",
 "tour.a11y": "Pristupačnost",
-"tour.a11y.t": "Veličina teksta, kontrast, font, miš — i ovaj obilazak ponovno. Ugodno gledanje!"
+"tour.a11y.t": "Veličina teksta, kontrast, font, miš — i ovaj obilazak ponovno. Ugodno gledanje!",
+"left.disc": "Slika / instalacijski program…",
+"left.disc.t": "Slika diska (ISO, BIN/CUE, Xbox) ili arhiva igre (ZIP): otvara se kao mapa igre",
+"left.mode": "Što prikazuje popis resursa",
+"left.modeModels": "Modeli",
+"left.modeAll": "Sve datoteke",
+"left.modeAll.t": "Sve datoteke otvorenih slika, arhiva i mapa: pregled i raspakiravanje",
+"left.listAll": "Sve datoteke u otvorenim slikama, arhivama i mapama",
+"left.allInfo": "{a} arh. · {n} datoteka · {size}",
+"left.shownN": " (prikazano {n})",
+"left.save": "Spremi datoteku",
+"left.save.t": "Spremi odabranu datoteku",
+"left.extract": "Raspakiraj sve ({n})",
+"left.extract.t": "Spremi sve navedene datoteke u mapu (ili kao jedan ZIP)",
+"status.notModel": "{name} · {size}: nije model; „Spremi datoteku” je raspakira",
+"status.extracted": "Raspakirano datoteka: {n}",
+"progress.extract": "Raspakiravanje: {name}"
 }

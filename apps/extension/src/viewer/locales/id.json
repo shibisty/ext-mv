@@ -208,5 +208,21 @@
 "tour.export": "Info dan ekspor",
 "tour.export.t": "“{info}” menampilkan detail model; “{export}” menyimpannya dalam format game atau editor lain.",
 "tour.a11y": "Aksesibilitas",
-"tour.a11y.t": "Ukuran teks, kontras, font, mouse — dan tur ini sekali lagi. Selamat menikmati!"
+"tour.a11y.t": "Ukuran teks, kontras, font, mouse — dan tur ini sekali lagi. Selamat menikmati!",
+"left.disc": "Image / installer…",
+"left.disc.t": "Image disk (ISO, BIN/CUE, Xbox) atau arsip game (ZIP): dibuka seperti folder game",
+"left.mode": "Isi daftar sumber daya",
+"left.modeModels": "Model",
+"left.modeAll": "Semua file",
+"left.modeAll.t": "Semua file dari image, arsip, dan folder yang dibuka: jelajahi dan ekstrak",
+"left.listAll": "Semua file dalam image, arsip, dan folder yang dibuka",
+"left.allInfo": "{a} arsip · {n} file · {size}",
+"left.shownN": " ({n} ditampilkan)",
+"left.save": "Simpan file",
+"left.save.t": "Simpan file yang dipilih",
+"left.extract": "Ekstrak semua ({n})",
+"left.extract.t": "Simpan semua file yang tercantum ke folder (atau satu ZIP)",
+"status.notModel": "{name} · {size}: bukan model; “Simpan file” mengekstraknya",
+"status.extracted": "File diekstrak: {n}",
+"progress.extract": "Mengekstrak: {name}"
 }

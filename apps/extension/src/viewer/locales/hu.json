@@ -208,5 +208,21 @@
 "tour.export": "Adatok és exportálás",
 "tour.export.t": "„{info}”: a modell adatai; „{export}”: mentés egy másik játék vagy szerkesztő formátumába.",
 "tour.a11y": "Akadálymentesség",
-"tour.a11y.t": "Szövegméret, kontraszt, betűtípus, egér — és ez a bemutató újra. Jó nézelődést!"
+"tour.a11y.t": "Szövegméret, kontraszt, betűtípus, egér — és ez a bemutató újra. Jó nézelődést!",
+"left.disc": "Képfájl / telepítő…",
+"left.disc.t": "Lemezkép (ISO, BIN/CUE, Xbox) vagy játékarchívum (ZIP): játékmappaként nyílik meg",
+"left.mode": "Mit mutat az erőforráslista",
+"left.modeModels": "Modellek",
+"left.modeAll": "Minden fájl",
+"left.modeAll.t": "A megnyitott lemezképek, archívumok és mappák összes fájlja: böngészés és kibontás",
+"left.listAll": "Minden fájl a megnyitott lemezképekben, archívumokban és mappákban",
+"left.allInfo": "{a} arch. · {n} fájl · {size}",
+"left.shownN": " ({n} látható)",
+"left.save": "Fájl mentése",
+"left.save.t": "A kijelölt fájl mentése",
+"left.extract": "Összes kibontása ({n})",
+"left.extract.t": "Az összes listázott fájl mentése egy mappába (vagy egy ZIP-be)",
+"status.notModel": "{name} · {size}: nem modell; a „Fájl mentése” kibontja",
+"status.extracted": "Kibontott fájlok: {n}",
+"progress.extract": "Kibontás: {name}"
 }

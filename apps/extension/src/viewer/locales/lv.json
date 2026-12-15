@@ -208,5 +208,21 @@
 "tour.export": "Informācija un eksports",
 "tour.export.t": "“{info}” rāda modeļa datus; “{export}” saglabā to citas spēles vai redaktora formātā.",
 "tour.a11y": "Pieejamība",
-"tour.a11y.t": "Teksta lielums, kontrasts, fonts, pele — un šī apskate vēlreiz. Patīkamu skatīšanos!"
+"tour.a11y.t": "Teksta lielums, kontrasts, fonts, pele — un šī apskate vēlreiz. Patīkamu skatīšanos!",
+"left.disc": "Attēls / instalētājs…",
+"left.disc.t": "Diska attēls (ISO, BIN/CUE, Xbox) vai spēles arhīvs (ZIP): atveras kā spēles mape",
+"left.mode": "Ko rāda resursu saraksts",
+"left.modeModels": "Modeļi",
+"left.modeAll": "Visi faili",
+"left.modeAll.t": "Visi atvērto attēlu, arhīvu un mapju faili: pārlūkot un izvilkt",
+"left.listAll": "Visi faili atvērtajos attēlos, arhīvos un mapēs",
+"left.allInfo": "{a} arh. · {n} faili · {size}",
+"left.shownN": " (parādīti {n})",
+"left.save": "Saglabāt failu",
+"left.save.t": "Saglabāt atlasīto failu",
+"left.extract": "Izvilkt visu ({n})",
+"left.extract.t": "Saglabāt visus uzskaitītos failus mapē (vai vienā ZIP)",
+"status.notModel": "{name} · {size}: nav modelis; “Saglabāt failu” to izvilks",
+"status.extracted": "Izvilkti faili: {n}",
+"progress.extract": "Izvilkšana: {name}"
 }

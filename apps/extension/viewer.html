@@ -69,6 +69,7 @@
     <div class="row wrap">
       <button id="btnFolder" data-i="left.folder" data-i-title="left.folder.t" title="Папка игры или распакованных ресурсов">Папка игры…</button>
       <button id="btnArch" data-i="left.archive">Открыть архив…</button>
+      <button id="btnDisc" data-i="left.disc" data-i-title="left.disc.t" title="Образ диска (ISO, BIN/CUE, образ Xbox) или архив с игрой (ZIP): открывается как папка игры, архивы внутри — тоже">Образ / установщик…</button>
     </div>
     <div class="row wrap">
       <button id="btnModel" class="primary" data-i="left.model">Модель…</button>
@@ -79,8 +80,16 @@
     <div id="fmtHint" class="hint clamp"></div>
     <button id="btnHint" class="link" hidden aria-controls="fmtHint" aria-expanded="false" data-i="left.hintMore">Подробнее ▾</button>
     <h2 class="row"><span data-i="left.resources">Ресурсы</span> <span id="archInfo" class="muted"></span><button id="btnClear" data-i="left.clear" data-i-title="left.clear.t" title="Закрыть все открытые архивы, папки и текстуры — перед выбором другой игры" disabled>Очистить</button></h2>
+    <div class="seg" role="group" data-i-aria="left.mode" aria-label="Что показывать в списке ресурсов">
+      <button id="modeModels" aria-pressed="true" data-i="left.modeModels">Модели</button>
+      <button id="modeAll" aria-pressed="false" data-i="left.modeAll" data-i-title="left.modeAll.t" title="Все файлы открытых образов, архивов и папок — просмотр и извлечение">Все файлы</button>
+    </div>
     <input id="archFilter" type="search" data-i-ph="left.search" placeholder="Поиск по ресурсам (например: door)" autocomplete="off">
     <div id="archBox"><select id="archList" size="2" data-i-aria="left.list" aria-label="Модели в открытых архивах и папках"></select></div>
+    <div id="extractRow" class="row wrap" hidden>
+      <button id="btnSave" data-i="left.save" data-i-title="left.save.t" title="Сохранить выбранный файл на диск" disabled>Сохранить файл</button>
+      <button id="btnExtract" data-i-title="left.extract.t" title="Сохранить все файлы из списка (по фильтру) в папку, а если браузер не умеет — одним ZIP">Извлечь все</button>
+    </div>
     <div id="status" class="status" role="status"></div>
     <button id="btnResume" hidden></button>
     <button id="btnDiag" hidden data-i="left.diag">Скопировать диагностику</button>
@@ -176,6 +185,7 @@
 
 <input type="file" id="fileModel" hidden>
 <input type="file" id="fileArch" hidden multiple>
+<input type="file" id="fileDisc" hidden multiple>
 <input type="file" id="fileFolder" hidden webkitdirectory multiple>
 <input type="file" id="fileOmf" hidden multiple>
 <input type="file" id="fileTex" hidden multiple accept=".dds,.tga,.png,.jpg,.jpeg,.bmp,.webp,.pcx,.vtf">

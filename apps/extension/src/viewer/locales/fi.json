@@ -208,5 +208,21 @@
 "tour.export": "Tiedot ja vienti",
 "tour.export.t": "”{info}” näyttää mallin tiedot; ”{export}” tallentaa sen toisen pelin tai editorin muotoon.",
 "tour.a11y": "Saavutettavuus",
-"tour.a11y.t": "Tekstin koko, kontrasti, fontti, hiiri — ja tämä esittely uudelleen. Mukavia hetkiä!"
+"tour.a11y.t": "Tekstin koko, kontrasti, fontti, hiiri — ja tämä esittely uudelleen. Mukavia hetkiä!",
+"left.disc": "Levykuva / asennusohjelma…",
+"left.disc.t": "Levykuva (ISO, BIN/CUE, Xbox) tai pelin arkisto (ZIP): avautuu kuin pelikansio",
+"left.mode": "Mitä resurssiluettelo näyttää",
+"left.modeModels": "Mallit",
+"left.modeAll": "Kaikki tiedostot",
+"left.modeAll.t": "Avattujen levykuvien, arkistojen ja kansioiden kaikki tiedostot: selaa ja pura",
+"left.listAll": "Kaikki tiedostot avatuissa levykuvissa, arkistoissa ja kansioissa",
+"left.allInfo": "{a} ark. · {n} tiedostoa · {size}",
+"left.shownN": " ({n} näytetään)",
+"left.save": "Tallenna tiedosto",
+"left.save.t": "Tallenna valittu tiedosto",
+"left.extract": "Pura kaikki ({n})",
+"left.extract.t": "Tallenna kaikki luetellut tiedostot kansioon (tai yhdeksi ZIP-tiedostoksi)",
+"status.notModel": "{name} · {size}: ei malli; ”Tallenna tiedosto” purkaa sen",
+"status.extracted": "Purettuja tiedostoja: {n}",
+"progress.extract": "Puretaan: {name}"
 }

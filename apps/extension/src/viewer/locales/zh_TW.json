@@ -208,5 +208,21 @@
 "tour.export": "資訊與匯出",
 "tour.export.t": "「{info}」顯示模型詳細資料；「{export}」會以其他遊戲或編輯器的格式儲存。",
 "tour.a11y": "無障礙",
-"tour.a11y.t": "文字大小、對比、字型、滑鼠——以及再看一次這個導覽。祝您使用愉快！"
+"tour.a11y.t": "文字大小、對比、字型、滑鼠——以及再看一次這個導覽。祝您使用愉快！",
+"left.disc": "映像 / 安裝程式…",
+"left.disc.t": "光碟映像（ISO、BIN/CUE、Xbox）或遊戲壓縮檔（ZIP）：像遊戲資料夾一樣開啟",
+"left.mode": "資源清單顯示內容",
+"left.modeModels": "模型",
+"left.modeAll": "所有檔案",
+"left.modeAll.t": "已開啟映像、壓縮檔和資料夾中的所有檔案：瀏覽和解壓縮",
+"left.listAll": "已開啟映像、壓縮檔和資料夾中的所有檔案",
+"left.allInfo": "{a} 個封存檔 · {n} 個檔案 · {size}",
+"left.shownN": "（顯示 {n} 個）",
+"left.save": "儲存檔案",
+"left.save.t": "儲存所選檔案",
+"left.extract": "全部解壓縮（{n}）",
+"left.extract.t": "將清單中的所有檔案儲存到資料夾（或一個 ZIP）",
+"status.notModel": "{name} · {size}：不是模型；「儲存檔案」可解壓縮它",
+"status.extracted": "已解壓縮檔案：{n}",
+"progress.extract": "正在解壓縮：{name}"
 }

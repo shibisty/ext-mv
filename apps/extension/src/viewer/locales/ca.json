@@ -208,5 +208,21 @@
 "tour.export": "Informació i exportació",
 "tour.export.t": "«{info}» mostra les dades del model; «{export}» el desa en el format d’un altre joc o editor.",
 "tour.a11y": "Accessibilitat",
-"tour.a11y.t": "Mida del text, contrast, lletra, ratolí — i aquesta visita un altre cop. Bona visualització!"
+"tour.a11y.t": "Mida del text, contrast, lletra, ratolí — i aquesta visita un altre cop. Bona visualització!",
+"left.disc": "Imatge / instal·lador…",
+"left.disc.t": "Imatge de disc (ISO, BIN/CUE, Xbox) o arxiu del joc (ZIP): s’obre com una carpeta del joc",
+"left.mode": "Què mostra la llista de recursos",
+"left.modeModels": "Models",
+"left.modeAll": "Tots els fitxers",
+"left.modeAll.t": "Tots els fitxers d’imatges, arxius i carpetes oberts: explorar i extreure",
+"left.listAll": "Tots els fitxers en imatges, arxius i carpetes oberts",
+"left.allInfo": "{a} arx. · {n} fitxers · {size}",
+"left.shownN": " ({n} mostrats)",
+"left.save": "Desa el fitxer",
+"left.save.t": "Desa el fitxer seleccionat",
+"left.extract": "Extreu-ho tot ({n})",
+"left.extract.t": "Desa tots els fitxers llistats en una carpeta (o un sol ZIP)",
+"status.notModel": "{name} · {size}: no és un model; «Desa el fitxer» l’extreu",
+"status.extracted": "Fitxers extrets: {n}",
+"progress.extract": "Extraient: {name}"
 }

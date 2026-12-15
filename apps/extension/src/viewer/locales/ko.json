@@ -208,5 +208,21 @@
 "tour.export": "정보 및 내보내기",
 "tour.export.t": "‘{info}’는 모델 정보를, ‘{export}’는 다른 게임이나 편집기 형식으로 저장합니다.",
 "tour.a11y": "접근성",
-"tour.a11y.t": "글자 크기, 대비, 글꼴, 마우스 — 그리고 이 둘러보기를 다시. 즐겁게 보세요!"
+"tour.a11y.t": "글자 크기, 대비, 글꼴, 마우스 — 그리고 이 둘러보기를 다시. 즐겁게 보세요!",
+"left.disc": "이미지 / 설치 프로그램…",
+"left.disc.t": "디스크 이미지(ISO, BIN/CUE, Xbox) 또는 게임 압축 파일(ZIP): 게임 폴더처럼 열립니다",
+"left.mode": "리소스 목록 표시 내용",
+"left.modeModels": "모델",
+"left.modeAll": "모든 파일",
+"left.modeAll.t": "열린 이미지, 압축 파일, 폴더의 모든 파일: 탐색 및 추출",
+"left.listAll": "열린 이미지, 압축 파일, 폴더의 모든 파일",
+"left.allInfo": "압축 {a}개 · 파일 {n}개 · {size}",
+"left.shownN": " ({n}개 표시)",
+"left.save": "파일 저장",
+"left.save.t": "선택한 파일 저장",
+"left.extract": "모두 추출({n})",
+"left.extract.t": "목록의 모든 파일을 폴더에 저장(또는 ZIP 하나로)",
+"status.notModel": "{name} · {size}: 모델이 아닙니다. \"파일 저장\"으로 추출하세요",
+"status.extracted": "추출한 파일: {n}",
+"progress.extract": "추출 중: {name}"
 }

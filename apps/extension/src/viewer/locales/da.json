@@ -208,5 +208,21 @@
 "tour.export": "Info og eksport",
 "tour.export.t": "“{info}” viser detaljer om modellen; “{export}” gemmer den i et andet spils eller redigeringsprograms format.",
 "tour.a11y": "Tilgængelighed",
-"tour.a11y.t": "Tekststørrelse, kontrast, skrifttype, mus — og denne rundvisning igen. God fornøjelse!"
+"tour.a11y.t": "Tekststørrelse, kontrast, skrifttype, mus — og denne rundvisning igen. God fornøjelse!",
+"left.disc": "Image / installationsprogram…",
+"left.disc.t": "Diskimage (ISO, BIN/CUE, Xbox) eller spilarkiv (ZIP): åbnes som en spilmappe",
+"left.mode": "Hvad ressourcelisten viser",
+"left.modeModels": "Modeller",
+"left.modeAll": "Alle filer",
+"left.modeAll.t": "Alle filer i åbne images, arkiver og mapper: gennemse og udpak",
+"left.listAll": "Alle filer i åbne images, arkiver og mapper",
+"left.allInfo": "{a} ark. · {n} filer · {size}",
+"left.shownN": " ({n} vist)",
+"left.save": "Gem fil",
+"left.save.t": "Gem den valgte fil",
+"left.extract": "Udpak alle ({n})",
+"left.extract.t": "Gem alle viste filer i en mappe (eller som én ZIP)",
+"status.notModel": "{name} · {size}: ikke en model; “Gem fil” udpakker den",
+"status.extracted": "Udpakkede filer: {n}",
+"progress.extract": "Udpakker: {name}"
 }

@@ -208,5 +208,21 @@
 "tour.export": "Informacija ir eksportas",
 "tour.export.t": "„{info}“ rodo modelio duomenis; „{export}“ išsaugo jį kito žaidimo ar redaktoriaus formatu.",
 "tour.a11y": "Prieinamumas",
-"tour.a11y.t": "Teksto dydis, kontrastas, šriftas, pelė — ir ši apžvalga dar kartą. Malonaus žiūrėjimo!"
+"tour.a11y.t": "Teksto dydis, kontrastas, šriftas, pelė — ir ši apžvalga dar kartą. Malonaus žiūrėjimo!",
+"left.disc": "Atvaizdas / diegimo programa…",
+"left.disc.t": "Disko atvaizdas (ISO, BIN/CUE, Xbox) arba žaidimo archyvas (ZIP): atidaromas kaip žaidimo aplankas",
+"left.mode": "Ką rodo išteklių sąrašas",
+"left.modeModels": "Modeliai",
+"left.modeAll": "Visi failai",
+"left.modeAll.t": "Visi atidarytų atvaizdų, archyvų ir aplankų failai: naršyti ir išskleisti",
+"left.listAll": "Visi failai atidarytuose atvaizduose, archyvuose ir aplankuose",
+"left.allInfo": "{a} arch. · {n} failų · {size}",
+"left.shownN": " (rodoma {n})",
+"left.save": "Įrašyti failą",
+"left.save.t": "Įrašyti pasirinktą failą",
+"left.extract": "Išskleisti viską ({n})",
+"left.extract.t": "Įrašyti visus išvardytus failus į aplanką (arba vienu ZIP)",
+"status.notModel": "{name} · {size}: ne modelis; „Įrašyti failą“ jį išskleis",
+"status.extracted": "Išskleista failų: {n}",
+"progress.extract": "Išskleidžiama: {name}"
 }

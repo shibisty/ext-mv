@@ -208,5 +208,21 @@
 "tour.export": "Informacje i eksport",
 "tour.export.t": "„{info}” pokazuje dane modelu; „{export}” zapisuje go w formacie innej gry lub edytora.",
 "tour.a11y": "Dostępność",
-"tour.a11y.t": "Rozmiar tekstu, kontrast, czcionka, mysz — i ten przewodnik jeszcze raz. Miłego oglądania!"
+"tour.a11y.t": "Rozmiar tekstu, kontrast, czcionka, mysz — i ten przewodnik jeszcze raz. Miłego oglądania!",
+"left.disc": "Obraz / instalator…",
+"left.disc.t": "Obraz płyty (ISO, BIN/CUE, Xbox) lub archiwum gry (ZIP): otwiera się jak folder gry",
+"left.mode": "Co pokazuje lista zasobów",
+"left.modeModels": "Modele",
+"left.modeAll": "Wszystkie pliki",
+"left.modeAll.t": "Wszystkie pliki otwartych obrazów, archiwów i folderów: przeglądanie i wypakowywanie",
+"left.listAll": "Wszystkie pliki w otwartych obrazach, archiwach i folderach",
+"left.allInfo": "{a} arch. · plików {n} · {size}",
+"left.shownN": " (pokazano {n})",
+"left.save": "Zapisz plik",
+"left.save.t": "Zapisz wybrany plik",
+"left.extract": "Wypakuj wszystko ({n})",
+"left.extract.t": "Zapisz wszystkie pliki z listy do folderu (lub jako jeden ZIP)",
+"status.notModel": "{name} · {size}: to nie model; „Zapisz plik” go wypakuje",
+"status.extracted": "Wypakowano plików: {n}",
+"progress.extract": "Wypakowywanie: {name}"
 }

@@ -208,5 +208,21 @@
 "tour.export": "Maklumat dan eksport",
 "tour.export.t": "“{info}” menunjukkan butiran model; “{export}” menyimpannya dalam format permainan atau editor lain.",
 "tour.a11y": "Kebolehcapaian",
-"tour.a11y.t": "Saiz teks, kontras, fon, tetikus — dan lawatan ini sekali lagi. Selamat menonton!"
+"tour.a11y.t": "Saiz teks, kontras, fon, tetikus — dan lawatan ini sekali lagi. Selamat menonton!",
+"left.disc": "Imej / pemasang…",
+"left.disc.t": "Imej cakera (ISO, BIN/CUE, Xbox) atau arkib permainan (ZIP): dibuka seperti folder permainan",
+"left.mode": "Kandungan senarai sumber",
+"left.modeModels": "Model",
+"left.modeAll": "Semua fail",
+"left.modeAll.t": "Semua fail imej, arkib dan folder yang dibuka: semak imbas dan ekstrak",
+"left.listAll": "Semua fail dalam imej, arkib dan folder yang dibuka",
+"left.allInfo": "{a} arkib · {n} fail · {size}",
+"left.shownN": " ({n} dipaparkan)",
+"left.save": "Simpan fail",
+"left.save.t": "Simpan fail yang dipilih",
+"left.extract": "Ekstrak semua ({n})",
+"left.extract.t": "Simpan semua fail tersenarai ke folder (atau satu ZIP)",
+"status.notModel": "{name} · {size}: bukan model; “Simpan fail” mengekstraknya",
+"status.extracted": "Fail diekstrak: {n}",
+"progress.extract": "Mengekstrak: {name}"
 }

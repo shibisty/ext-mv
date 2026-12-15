@@ -208,5 +208,21 @@
 "tour.export": "Informace a export",
 "tour.export.t": "„{info}“ ukazuje údaje o modelu; „{export}“ jej uloží ve formátu jiné hry nebo editoru.",
 "tour.a11y": "Přístupnost",
-"tour.a11y.t": "Velikost textu, kontrast, písmo, myš — a tuto prohlídku znovu. Příjemné prohlížení!"
+"tour.a11y.t": "Velikost textu, kontrast, písmo, myš — a tuto prohlídku znovu. Příjemné prohlížení!",
+"left.disc": "Obraz / instalátor…",
+"left.disc.t": "Obraz disku (ISO, BIN/CUE, Xbox) nebo archiv hry (ZIP): otevře se jako složka hry",
+"left.mode": "Co zobrazuje seznam zdrojů",
+"left.modeModels": "Modely",
+"left.modeAll": "Všechny soubory",
+"left.modeAll.t": "Všechny soubory otevřených obrazů, archivů a složek: procházet a rozbalit",
+"left.listAll": "Všechny soubory v otevřených obrazech, archivech a složkách",
+"left.allInfo": "{a} arch. · souborů {n} · {size}",
+"left.shownN": " (zobrazeno {n})",
+"left.save": "Uložit soubor",
+"left.save.t": "Uložit vybraný soubor",
+"left.extract": "Rozbalit vše ({n})",
+"left.extract.t": "Uložit všechny uvedené soubory do složky (nebo jako jeden ZIP)",
+"status.notModel": "{name} · {size}: není model; „Uložit soubor“ jej rozbalí",
+"status.extracted": "Rozbaleno souborů: {n}",
+"progress.extract": "Rozbalování: {name}"
 }

@@ -1,6 +1,6 @@
 // Страница просмотрщика: стартовое окно выбора игры, верхняя панель инструментов, ресурсы слева, сцена/меши/анимации справа.
 import {
-  buildDiagnostics, createRegistry, engineTitle, presetText, tr, translatePlacement, instanceAt, rotatePlacement, sceneTree, ViewerSession,
+  buildDiagnostics, createRegistry, engineTitle, presetText, tr, translatePlacement, instanceAt, rotatePlacement, sceneTree, ViewerSession, writeZip,
   type ArchiveItem, type BlobFile, type DecodedImage, type ExportContext, type ExportTexture, type GamePreset, type Model, type Motion, type NodeBlend, type NodeLayer, type NodeMotion, type RayHit, type SceneNode,
 } from '@gmvjs/core';
 import { allEngines } from '@gmvjs/all';
@@ -127,6 +127,7 @@ function applyPreset(p: GamePreset): void {
   button('btnArch').hidden = !ui.archives;
   input('fileArch').accept = (ui.archiveExts ?? ['bsa']).map((e) => '.' + e).join(',');
   button('btnArch').textContent = x.archiveLabel ?? t('left.archive');
+  input('fileDisc').accept = registry.containerExtensions().map((e) => '.' + e).join(',');
   prefSet(PREF_KEY, p.id);
   refreshArchList();
 }
@@ -648,13 +649,36 @@ function commonDir(paths: readonly string[]): string {
   const k = p.lastIndexOf('/');
   return k < 0 ? '' : p.slice(0, k + 1);
 }
+let allFiles = false; // режим «Все файлы»: проводник по образам, архивам и папкам
+const ALL_LIMIT = 3000;
+function fmtSize(n: number): string {
+  const u = ['B', 'KB', 'MB', 'GB'];
+  let i = 0;
+  while (n >= 1024 && i < u.length - 1) { n /= 1024; i++; }
+  return (i ? n.toFixed(n < 10 ? 1 : 0) : String(n)) + ' ' + u[i];
+}
+function setAllFiles(on: boolean): void {
+  allFiles = on;
+  button('modeModels').setAttribute('aria-pressed', String(!on));
+  button('modeAll').setAttribute('aria-pressed', String(on));
+  $('extractRow').hidden = !on;
+  select('archList').setAttribute('aria-label', t(on ? 'left.listAll' : 'left.list'));
+  refreshArchList();
+}
 function refreshArchList(): void {
-  const sel = select('archList'), { items, total } = session.archiveModels(input('archFilter').value);
+  const sel = select('archList'), q = input('archFilter').value;
+  const res: { items: ArchiveItem[]; total: number; bytes?: number } = allFiles ? session.allEntries(q, ALL_LIMIT) : session.archiveModels(q), { items, total } = res;
   sel.textContent = '';
   archItems = items;
   // общая для всех строк папка (корень распакованного билда и т. п.) не повторяется в каждой строке — она в подсказке
   const paths = items.map((it) => it.entry.path), cut = items.length > 1 ? commonDir(paths) : '';
-  items.forEach((it, i) => { const o = document.createElement('option'); o.value = String(i); o.textContent = it.entry.path.slice(cut.length); o.title = it.entry.path; sel.append(o); });
+  items.forEach((it, i) => {
+    const o = document.createElement('option'); o.value = String(i);
+    o.textContent = it.entry.path.slice(cut.length) + (allFiles && it.entry.size != null ? '  · ' + fmtSize(it.entry.size) : '');
+    o.title = allFiles ? `${it.archive.name}: ${it.entry.path}` : it.entry.path;
+    if (allFiles && session.isModelEntry(it)) o.className = 'model';
+    sel.append(o);
+  });
   // список без своей прокрутки (все строки видны), прокручивает обёртка #archBox — по вертикали и горизонтали
   sel.size = Math.max(2, items.length);
   // ширина по самой длинной строке: у списка-select max-content не учитывает строки
@@ -664,7 +688,12 @@ function refreshArchList(): void {
   sel.style.width = w ? `${Math.ceil(w) + 24}px` : '';
   sel.title = cut ? cut + '…' : '';
   $('archBox').scrollTop = 0; $('archBox').scrollLeft = 0;
-  $('archInfo').textContent = session.archives.length ? t('left.archInfo', { a: session.archives.length, n: total }) + (items.length >= 400 ? t('left.shown400') : '') : '';
+  $('archInfo').textContent = !session.archives.length ? ''
+    : allFiles ? t('left.allInfo', { a: session.archives.length, n: total, size: fmtSize(res.bytes ?? 0) }) + (items.length < total ? t('left.shownN', { n: items.length }) : '')
+    : t('left.archInfo', { a: session.archives.length, n: total }) + (items.length >= 400 ? t('left.shown400') : '');
+  button('btnSave').disabled = true;
+  button('btnExtract').textContent = t('left.extract', { n: total });
+  button('btnExtract').disabled = !total;
   button('btnClear').disabled = !session.archives.length && !texturesAdded;
 }
 // «Очистить»: закрыть архивы, папки и текстуры прошлой игры, чтобы ресурсы разных игр не смешивались в списке
@@ -685,7 +714,58 @@ select('archList').addEventListener('keyup', () => {
 });
 select('archList').onchange = (e) => {
   const it = archItems[+(e.target as HTMLSelectElement).value];
-  if (it) void session.openEntry(it);
+  if (!it) return;
+  button('btnSave').disabled = false;
+  // в «Все файлы» модель открывается, остальное — только сведения и «Сохранить файл»
+  if (!allFiles || session.isModelEntry(it)) void session.openEntry(it);
+  else setStatus(t('status.notModel', { name: it.entry.path, size: it.entry.size != null ? fmtSize(it.entry.size) : '?' }));
+};
+button('modeModels').onclick = () => setAllFiles(false);
+button('modeAll').onclick = () => setAllFiles(true);
+
+// ---------- извлечение файлов ----------
+function saveBytes(name: string, data: Uint8Array, type = 'application/octet-stream'): void {
+  const url = URL.createObjectURL(new Blob([data as BlobPart], { type })), a = document.createElement('a');
+  a.href = url; a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+button('btnSave').onclick = async () => {
+  const it = archItems[select('archList').selectedIndex];
+  if (!it) return;
+  try { saveBytes(it.entry.path.replace(/^.*\//, ''), await session.readEntry(it)); }
+  catch (e) { setStatus(String((e as Error).message ?? e), true); }
+};
+type DirHandle = { getDirectoryHandle(n: string, o: { create: boolean }): Promise<DirHandle>; getFileHandle(n: string, o: { create: boolean }): Promise<{ createWritable(): Promise<{ write(d: BlobPart): Promise<void>; close(): Promise<void> }> }> };
+button('btnExtract').onclick = async () => {
+  const { items, total } = session.allEntries(input('archFilter').value, Infinity);
+  if (!total) return;
+  const picker = (window as unknown as { showDirectoryPicker?: (o: object) => Promise<DirHandle> }).showDirectoryPicker;
+  let root: DirHandle | null = null;
+  if (picker) {
+    try { root = await picker({ mode: 'readwrite' }); } catch { return; } // отмена выбора папки
+  }
+  const zip: Array<[string, Uint8Array]> = [], errors: string[] = [];
+  // несколько архивов: у каждого своя подпапка, чтобы одинаковые пути не перезаписали друг друга
+  const multi = new Set(items.map((i) => i.archive)).size > 1, safe = (x: string) => x.replace(/[<>:"|?*\x00-\x1f]/g, '_').replace(/^\.+$/, '_');
+  let done = 0;
+  try {
+    for (const it of items) {
+      showProgress({ text: t('progress.extract', { name: it.entry.path }), done, total });
+      const parts = [...(multi ? [it.archive.name.replace(/^.*[\\/]/, '')] : []), ...it.entry.path.split('/')].filter(Boolean).map(safe);
+      try {
+        const data = await session.readEntry(it);
+        if (root) {
+          let dir = root;
+          for (const d of parts.slice(0, -1)) dir = await dir.getDirectoryHandle(d, { create: true });
+          const w = await (await dir.getFileHandle(parts.at(-1)!, { create: true })).createWritable();
+          await w.write(data as BlobPart); await w.close();
+        } else zip.push([parts.join('/'), data]);
+      } catch (e) { errors.push(`${it.entry.path}: ${(e as Error).message ?? e}`); }
+      done++;
+    }
+    if (!root && zip.length) saveBytes('extracted.zip', writeZip(zip), 'application/zip');
+  } finally { showProgress(null); }
+  setStatus(t('status.extracted', { n: done - errors.length }) + (errors.length ? ' · ' + errors.slice(0, 3).join('; ') : ''), errors.length > 0 && done === errors.length);
 };
 
 // ---------- кнопки и файлы ----------
@@ -696,6 +776,7 @@ pick('btnTex', 'fileTex');
 pick('btnTexDir', 'fileTexDir');
 pick('btnFolder', 'fileFolder');
 pick('btnArch', 'fileArch');
+pick('btnDisc', 'fileDisc');
 const filesOf = (id: string): File[] => Array.from(input(id).files ?? []);
 input('fileModel').onchange = () => void session.addFiles(filesOf('fileModel'));
 input('fileOmf').onchange = async () => { for (const f of filesOf('fileOmf')) await session.loadMotions(f); };
@@ -711,6 +792,11 @@ input('fileFolder').onchange = async () => {
   await session.openFolderArchives(a);
 };
 input('fileArch').onchange = () => void session.addArchives(filesOf('fileArch'));
+// образ диска / установщик / архив игры: открывается как папка игры; без моделей пресета — сразу «Все файлы»
+input('fileDisc').onchange = async () => {
+  await session.addArchives(filesOf('fileDisc'));
+  if (!allFiles && !session.archiveModels().total && session.archives.length) setAllFiles(true);
+};
 input('fileMeshTex').onchange = () => {
   const f = filesOf('fileMeshTex')[0];
   if (f && pendingMesh >= 0) { session.setTextureOverride(pendingMesh, f); void applyTextures(); }

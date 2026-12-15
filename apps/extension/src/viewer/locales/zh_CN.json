@@ -208,5 +208,21 @@
 "tour.export": "信息和导出",
 "tour.export.t": "“{info}”显示模型详情；“{export}”将其保存为其他游戏或编辑器的格式。",
 "tour.a11y": "无障碍",
-"tour.a11y.t": "文字大小、对比度、字体、鼠标——以及再看一遍本导览。祝使用愉快！"
+"tour.a11y.t": "文字大小、对比度、字体、鼠标——以及再看一遍本导览。祝使用愉快！",
+"left.disc": "镜像 / 安装程序…",
+"left.disc.t": "光盘镜像（ISO、BIN/CUE、Xbox）或游戏压缩包（ZIP）：像游戏文件夹一样打开",
+"left.mode": "资源列表显示内容",
+"left.modeModels": "模型",
+"left.modeAll": "所有文件",
+"left.modeAll.t": "已打开镜像、压缩包和文件夹中的所有文件：浏览和提取",
+"left.listAll": "已打开镜像、压缩包和文件夹中的所有文件",
+"left.allInfo": "{a} 个档案 · {n} 个文件 · {size}",
+"left.shownN": "（显示 {n} 个）",
+"left.save": "保存文件",
+"left.save.t": "保存所选文件",
+"left.extract": "全部提取（{n}）",
+"left.extract.t": "将列表中的所有文件保存到文件夹（或一个 ZIP）",
+"status.notModel": "{name} · {size}：不是模型；“保存文件”可提取它",
+"status.extracted": "已提取文件：{n}",
+"progress.extract": "正在提取：{name}"
 }

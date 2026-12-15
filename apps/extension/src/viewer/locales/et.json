@@ -208,5 +208,21 @@
 "tour.export": "Teave ja eksport",
 "tour.export.t": "„{info}“ näitab mudeli andmeid; „{export}“ salvestab selle teise mängu või redaktori vormingusse.",
 "tour.a11y": "Juurdepääsetavus",
-"tour.a11y.t": "Teksti suurus, kontrast, font, hiir — ja see tutvustus uuesti. Mõnusat vaatamist!"
+"tour.a11y.t": "Teksti suurus, kontrast, font, hiir — ja see tutvustus uuesti. Mõnusat vaatamist!",
+"left.disc": "Tõmmis / paigaldaja…",
+"left.disc.t": "Kettatõmmis (ISO, BIN/CUE, Xbox) või mängu arhiiv (ZIP): avaneb nagu mängu kaust",
+"left.mode": "Mida ressursside loend näitab",
+"left.modeModels": "Mudelid",
+"left.modeAll": "Kõik failid",
+"left.modeAll.t": "Avatud tõmmiste, arhiivide ja kaustade kõik failid: sirvi ja paki lahti",
+"left.listAll": "Kõik failid avatud tõmmistes, arhiivides ja kaustades",
+"left.allInfo": "{a} arh. · {n} faili · {size}",
+"left.shownN": " (näidatud {n})",
+"left.save": "Salvesta fail",
+"left.save.t": "Salvesta valitud fail",
+"left.extract": "Paki kõik lahti ({n})",
+"left.extract.t": "Salvesta kõik loetletud failid kausta (või ühe ZIP-ina)",
+"status.notModel": "{name} · {size}: pole mudel; „Salvesta fail“ pakib selle lahti",
+"status.extracted": "Lahti pakitud faile: {n}",
+"progress.extract": "Lahtipakkimine: {name}"
 }

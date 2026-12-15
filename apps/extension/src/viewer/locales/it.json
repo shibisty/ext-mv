@@ -208,5 +208,21 @@
 "tour.export": "Info ed esportazione",
 "tour.export.t": "«{info}» mostra i dettagli del modello; «{export}» lo salva nel formato di un altro gioco o editor.",
 "tour.a11y": "Accessibilità",
-"tour.a11y.t": "Dimensione del testo, contrasto, carattere, mouse — e di nuovo questo tour. Buona visione!"
+"tour.a11y.t": "Dimensione del testo, contrasto, carattere, mouse — e di nuovo questo tour. Buona visione!",
+"left.disc": "Immagine / installer…",
+"left.disc.t": "Immagine disco (ISO, BIN/CUE, Xbox) o archivio del gioco (ZIP): si apre come cartella del gioco",
+"left.mode": "Contenuto dell’elenco risorse",
+"left.modeModels": "Modelli",
+"left.modeAll": "Tutti i file",
+"left.modeAll.t": "Tutti i file di immagini, archivi e cartelle aperti: sfoglia ed estrai",
+"left.listAll": "Tutti i file in immagini, archivi e cartelle aperti",
+"left.allInfo": "{a} arch. · {n} file · {size}",
+"left.shownN": " ({n} mostrati)",
+"left.save": "Salva file",
+"left.save.t": "Salva il file selezionato",
+"left.extract": "Estrai tutto ({n})",
+"left.extract.t": "Salva tutti i file elencati in una cartella (o in un unico ZIP)",
+"status.notModel": "{name} · {size}: non è un modello; «Salva file» lo estrae",
+"status.extracted": "File estratti: {n}",
+"progress.extract": "Estrazione: {name}"
 }

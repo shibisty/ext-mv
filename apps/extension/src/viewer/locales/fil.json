@@ -208,5 +208,21 @@
 "tour.export": "Impormasyon at pag-export",
 "tour.export.t": "Ipinapakita ng “{info}” ang detalye ng modelo; sine-save ng “{export}” ito sa format ng ibang laro o editor.",
 "tour.a11y": "Accessibility",
-"tour.a11y.t": "Laki ng teksto, contrast, font, mouse — at ang tour na ito muli. Mag-enjoy!"
+"tour.a11y.t": "Laki ng teksto, contrast, font, mouse — at ang tour na ito muli. Mag-enjoy!",
+"left.disc": "Image / installer…",
+"left.disc.t": "Disc image (ISO, BIN/CUE, Xbox) o archive ng laro (ZIP): bubuksan na parang folder ng laro",
+"left.mode": "Ipinapakita ng listahan ng resource",
+"left.modeModels": "Mga model",
+"left.modeAll": "Lahat ng file",
+"left.modeAll.t": "Lahat ng file ng nakabukas na image, archive at folder: tingnan at i-extract",
+"left.listAll": "Lahat ng file sa nakabukas na image, archive at folder",
+"left.allInfo": "{a} arch. · {n} file · {size}",
+"left.shownN": " ({n} ipinapakita)",
+"left.save": "I-save ang file",
+"left.save.t": "I-save ang napiling file",
+"left.extract": "I-extract lahat ({n})",
+"left.extract.t": "I-save ang lahat ng nakalistang file sa isang folder (o isang ZIP)",
+"status.notModel": "{name} · {size}: hindi model; ini-extract ito ng “I-save ang file”",
+"status.extracted": "Na-extract na file: {n}",
+"progress.extract": "Ini-extract: {name}"
 }

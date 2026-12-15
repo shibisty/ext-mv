@@ -208,5 +208,21 @@
 "tour.export": "Informații și export",
 "tour.export.t": "„{info}” arată detaliile modelului; „{export}” îl salvează în formatul altui joc sau editor.",
 "tour.a11y": "Accesibilitate",
-"tour.a11y.t": "Dimensiunea textului, contrast, font, mouse — și acest tur din nou. Vizionare plăcută!"
+"tour.a11y.t": "Dimensiunea textului, contrast, font, mouse — și acest tur din nou. Vizionare plăcută!",
+"left.disc": "Imagine / program de instalare…",
+"left.disc.t": "Imagine de disc (ISO, BIN/CUE, Xbox) sau arhivă a jocului (ZIP): se deschide ca dosar al jocului",
+"left.mode": "Ce afișează lista de resurse",
+"left.modeModels": "Modele",
+"left.modeAll": "Toate fișierele",
+"left.modeAll.t": "Toate fișierele imaginilor, arhivelor și dosarelor deschise: răsfoire și extragere",
+"left.listAll": "Toate fișierele din imaginile, arhivele și dosarele deschise",
+"left.allInfo": "{a} arh. · {n} fișiere · {size}",
+"left.shownN": " ({n} afișate)",
+"left.save": "Salvează fișierul",
+"left.save.t": "Salvează fișierul selectat",
+"left.extract": "Extrage tot ({n})",
+"left.extract.t": "Salvează toate fișierele listate într-un dosar (sau ca un singur ZIP)",
+"status.notModel": "{name} · {size}: nu este un model; „Salvează fișierul” îl extrage",
+"status.extracted": "Fișiere extrase: {n}",
+"progress.extract": "Se extrage: {name}"
 }

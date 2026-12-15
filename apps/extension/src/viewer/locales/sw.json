@@ -208,5 +208,21 @@
 "tour.export": "Taarifa na kuhamisha",
 "tour.export.t": "“{info}” inaonyesha maelezo ya modeli; “{export}” huihifadhi katika umbizo la mchezo au kihariri kingine.",
 "tour.a11y": "Ufikivu",
-"tour.a11y.t": "Ukubwa wa maandishi, utofautishaji, fonti, kipanya — na ziara hii tena. Furahia!"
+"tour.a11y.t": "Ukubwa wa maandishi, utofautishaji, fonti, kipanya — na ziara hii tena. Furahia!",
+"left.disc": "Picha ya diski / kisakinishi…",
+"left.disc.t": "Picha ya diski (ISO, BIN/CUE, Xbox) au kumbukumbu ya mchezo (ZIP): hufunguka kama folda ya mchezo",
+"left.mode": "Kinachoonyeshwa na orodha ya rasilimali",
+"left.modeModels": "Miundo",
+"left.modeAll": "Faili zote",
+"left.modeAll.t": "Faili zote za picha, kumbukumbu na folda zilizofunguliwa: vinjari na toa",
+"left.listAll": "Faili zote katika picha, kumbukumbu na folda zilizofunguliwa",
+"left.allInfo": "kumbukumbu {a} · faili {n} · {size}",
+"left.shownN": " ({n} zinaonyeshwa)",
+"left.save": "Hifadhi faili",
+"left.save.t": "Hifadhi faili iliyochaguliwa",
+"left.extract": "Toa zote ({n})",
+"left.extract.t": "Hifadhi faili zote zilizoorodheshwa kwenye folda (au ZIP moja)",
+"status.notModel": "{name} · {size}: si muundo; “Hifadhi faili” huitoa",
+"status.extracted": "Faili zilizotolewa: {n}",
+"progress.extract": "Inatoa: {name}"
 }

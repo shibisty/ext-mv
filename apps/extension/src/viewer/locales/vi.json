@@ -208,5 +208,21 @@
 "tour.export": "Thông tin và xuất",
 "tour.export.t": "“{info}” hiển thị chi tiết mô hình; “{export}” lưu nó theo định dạng của trò chơi hoặc trình chỉnh sửa khác.",
 "tour.a11y": "Trợ năng",
-"tour.a11y.t": "Cỡ chữ, độ tương phản, phông chữ, chuột — và chuyến tham quan này lần nữa. Chúc bạn xem vui!"
+"tour.a11y.t": "Cỡ chữ, độ tương phản, phông chữ, chuột — và chuyến tham quan này lần nữa. Chúc bạn xem vui!",
+"left.disc": "Ảnh đĩa / trình cài đặt…",
+"left.disc.t": "Ảnh đĩa (ISO, BIN/CUE, Xbox) hoặc kho lưu trữ trò chơi (ZIP): mở như thư mục trò chơi",
+"left.mode": "Nội dung danh sách tài nguyên",
+"left.modeModels": "Mô hình",
+"left.modeAll": "Tất cả tệp",
+"left.modeAll.t": "Tất cả tệp của ảnh đĩa, kho lưu trữ và thư mục đã mở: duyệt và giải nén",
+"left.listAll": "Tất cả tệp trong ảnh đĩa, kho lưu trữ và thư mục đã mở",
+"left.allInfo": "{a} kho · {n} tệp · {size}",
+"left.shownN": " (hiển thị {n})",
+"left.save": "Lưu tệp",
+"left.save.t": "Lưu tệp đã chọn",
+"left.extract": "Giải nén tất cả ({n})",
+"left.extract.t": "Lưu tất cả tệp trong danh sách vào thư mục (hoặc một tệp ZIP)",
+"status.notModel": "{name} · {size}: không phải mô hình; “Lưu tệp” sẽ giải nén nó",
+"status.extracted": "Đã giải nén tệp: {n}",
+"progress.extract": "Đang giải nén: {name}"
 }

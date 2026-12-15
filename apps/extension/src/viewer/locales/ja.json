@@ -208,5 +208,21 @@
 "tour.export": "情報とエクスポート",
 "tour.export.t": "「{info}」はモデルの詳細、「{export}」は別のゲームやエディターの形式で保存します。",
 "tour.a11y": "アクセシビリティ",
-"tour.a11y.t": "文字サイズ、コントラスト、フォント、マウス、そしてこのツアーをもう一度。どうぞお楽しみください！"
+"tour.a11y.t": "文字サイズ、コントラスト、フォント、マウス、そしてこのツアーをもう一度。どうぞお楽しみください！",
+"left.disc": "イメージ / インストーラー…",
+"left.disc.t": "ディスクイメージ（ISO、BIN/CUE、Xbox）またはゲームのアーカイブ（ZIP）：ゲームフォルダーとして開きます",
+"left.mode": "リソース一覧の表示内容",
+"left.modeModels": "モデル",
+"left.modeAll": "すべてのファイル",
+"left.modeAll.t": "開いたイメージ・アーカイブ・フォルダーの全ファイル：閲覧と展開",
+"left.listAll": "開いたイメージ・アーカイブ・フォルダー内のすべてのファイル",
+"left.allInfo": "{a} アーカイブ · {n} ファイル · {size}",
+"left.shownN": "（{n} 件表示）",
+"left.save": "ファイルを保存",
+"left.save.t": "選択したファイルを保存",
+"left.extract": "すべて展開（{n}）",
+"left.extract.t": "一覧のファイルをすべてフォルダーに保存（または 1 つの ZIP）",
+"status.notModel": "{name} · {size}：モデルではありません。「ファイルを保存」で展開できます",
+"status.extracted": "展開したファイル: {n}",
+"progress.extract": "展開中: {name}"
 }

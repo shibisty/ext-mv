@@ -208,5 +208,21 @@
 "tour.export": "Info och export",
 "tour.export.t": "”{info}” visar modellens detaljer; ”{export}” sparar den i ett annat spels eller redigerares format.",
 "tour.a11y": "Tillgänglighet",
-"tour.a11y.t": "Textstorlek, kontrast, typsnitt, mus — och den här rundturen igen. Trevlig visning!"
+"tour.a11y.t": "Textstorlek, kontrast, typsnitt, mus — och den här rundturen igen. Trevlig visning!",
+"left.disc": "Avbild / installationsprogram…",
+"left.disc.t": "Skivavbild (ISO, BIN/CUE, Xbox) eller spelarkiv (ZIP): öppnas som en spelmapp",
+"left.mode": "Vad resurslistan visar",
+"left.modeModels": "Modeller",
+"left.modeAll": "Alla filer",
+"left.modeAll.t": "Alla filer i öppnade avbilder, arkiv och mappar: bläddra och extrahera",
+"left.listAll": "Alla filer i öppnade avbilder, arkiv och mappar",
+"left.allInfo": "{a} ark. · {n} filer · {size}",
+"left.shownN": " ({n} visas)",
+"left.save": "Spara fil",
+"left.save.t": "Spara den valda filen",
+"left.extract": "Extrahera alla ({n})",
+"left.extract.t": "Spara alla listade filer i en mapp (eller som en ZIP)",
+"status.notModel": "{name} · {size}: inte en modell; ”Spara fil” extraherar den",
+"status.extracted": "Extraherade filer: {n}",
+"progress.extract": "Extraherar: {name}"
 }
