@@ -86,8 +86,11 @@ session.on('status', ({ text, error }) => {
 
 // ---------- стартовое окно и выбор игры ----------
 const start = createStartScreen($('start'), $('gameGrid'), input('gameFilter'), button('btnBack'), registry.games, (id) => {
+  const changed = id !== session.preset.id;
   session.setPreset(id);
   enterViewer();
+  // другая игра, а архивы прошлой ещё открыты: подсказать про «Очистить»
+  if (changed && session.archives.length) setStatus(t('status.otherGame'));
 });
 function enterViewer(): void {
   start.hide();
@@ -624,13 +627,22 @@ const layers = createLayers($('layers'), {
 });
 
 // ---------- архивы и ресурсы ----------
+let texturesAdded = false; // открыты текстуры вне архивов — тоже повод для «Очистить»
 function refreshArchList(): void {
   const sel = select('archList'), { items, total } = session.archiveModels(input('archFilter').value);
   sel.textContent = '';
   archItems = items;
   items.forEach((it, i) => { const o = document.createElement('option'); o.value = String(i); o.textContent = it.entry.path; o.title = it.entry.path; sel.append(o); });
   $('archInfo').textContent = session.archives.length ? t('left.archInfo', { a: session.archives.length, n: total }) + (items.length >= 400 ? t('left.shown400') : '') : '';
+  button('btnClear').disabled = !session.archives.length && !texturesAdded;
 }
+// «Очистить»: закрыть архивы, папки и текстуры прошлой игры, чтобы ресурсы разных игр не смешивались в списке
+button('btnClear').onclick = () => {
+  session.clearResources();
+  texturesAdded = false;
+  input('archFilter').value = '';
+  refreshArchList();
+};
 input('archFilter').oninput = refreshArchList;
 select('archList').onchange = (e) => {
   const it = archItems[+(e.target as HTMLSelectElement).value];
@@ -648,8 +660,8 @@ pick('btnArch', 'fileArch');
 const filesOf = (id: string): File[] => Array.from(input(id).files ?? []);
 input('fileModel').onchange = () => void session.addFiles(filesOf('fileModel'));
 input('fileOmf').onchange = async () => { for (const f of filesOf('fileOmf')) await session.loadMotions(f); };
-input('fileTex').onchange = () => void session.addFiles(filesOf('fileTex'));
-input('fileTexDir').onchange = () => session.addTextures(filesOf('fileTexDir'));
+input('fileTex').onchange = () => { texturesAdded = true; refreshArchList(); void session.addFiles(filesOf('fileTex')); };
+input('fileTexDir').onchange = () => { texturesAdded = true; session.addTextures(filesOf('fileTexDir')); refreshArchList(); };
 // выбор папки: пока браузер перечисляет файлы (до события change), показываем неопределённый прогресс
 button('btnFolder').addEventListener('click', () => showProgress({ text: t('progress.pick') }));
 input('fileFolder').addEventListener('cancel', () => showProgress(null));

@@ -58,6 +58,7 @@ label.rng{display:flex;align-items:center;gap:6px}label.rng span{min-width:36px;
 #left,#right{background:var(--panel);min-height:0;min-width:0;overflow:hidden;overflow:clip;display:flex;flex-direction:column;padding:8px}
 #left{border-inline-end:1px solid var(--border)}
 #left h2{margin-top:10px}
+#left h2.row{display:flex;align-items:center;gap:6px}#btnClear{margin-left:auto;padding:1px 8px;font-size:calc(11px * var(--fs,1));text-transform:none;letter-spacing:0;font-weight:400}
 #archList{flex:1;min-height:120px;font-size:calc(12px * var(--fs,1))}
 #right{border-inline-start:1px solid var(--border);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:30% minmax(0,1fr) minmax(0,1fr);gap:8px}
 .pane{min-height:0;min-width:0;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--border);border-radius:5px;padding:6px}
