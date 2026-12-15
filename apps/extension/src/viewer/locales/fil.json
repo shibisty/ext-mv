@@ -78,6 +78,8 @@
 "left.resources": "Mga resource",
 "left.search": "Maghanap sa mga resource (hal. door)",
 "left.list": "Mga modelo sa mga nakabukas na archive at folder",
+"left.hintMore": "Higit pa ▾",
+"left.hintLess": "Itiklop ▴",
 "left.clear": "I-clear",
 "left.clear.t": "Isara ang lahat ng bukas na archive, folder at texture — bago pumili ng ibang laro",
 "left.archInfo": "{a} arch. · {n} modelo",

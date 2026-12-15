@@ -78,6 +78,8 @@
 "left.resources": "Ressursid",
 "left.search": "Otsi ressurssidest (nt door)",
 "left.list": "Mudelid avatud arhiivides ja kaustades",
+"left.hintMore": "Rohkem ▾",
+"left.hintLess": "Ahenda ▴",
 "left.clear": "Tühjenda",
 "left.clear.t": "Sulge kõik avatud arhiivid, kaustad ja tekstuurid — enne teise mängu valimist",
 "left.archInfo": "{a} arh. · {n} mudelit",

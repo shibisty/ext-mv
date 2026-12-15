@@ -78,6 +78,8 @@
 "left.resources": "Viri",
 "left.search": "Iskanje po virih (npr. door)",
 "left.list": "Modeli v odprtih arhivih in mapah",
+"left.hintMore": "Več ▾",
+"left.hintLess": "Strni ▴",
 "left.clear": "Počisti",
 "left.clear.t": "Zapri vse odprte arhive, mape in teksture — preden izberete drugo igro",
 "left.archInfo": "{a} arh. · {n} modelov",

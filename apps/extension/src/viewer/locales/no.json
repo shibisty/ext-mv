@@ -78,6 +78,8 @@
 "left.resources": "Ressurser",
 "left.search": "Søk i ressurser (f.eks. door)",
 "left.list": "Modeller i åpnede arkiver og mapper",
+"left.hintMore": "Mer ▾",
+"left.hintLess": "Skjul ▴",
 "left.clear": "Tøm",
 "left.clear.t": "Lukk alle åpne arkiver, mapper og teksturer — før du velger et annet spill",
 "left.archInfo": "{a} ark. · {n} modeller",

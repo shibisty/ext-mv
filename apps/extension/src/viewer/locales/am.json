@@ -78,6 +78,8 @@
 "left.resources": "ሀብቶች",
 "left.search": "በሀብቶች ውስጥ ፈልግ (ለምሳሌ door)",
 "left.list": "በተከፈቱ ማህደሮች እና አቃፊዎች ውስጥ ያሉ ሞዴሎች",
+"left.hintMore": "ተጨማሪ ▾",
+"left.hintLess": "አሳንስ ▴",
 "left.clear": "አጽዳ",
 "left.clear.t": "ሁሉንም የተከፈቱ መዝገቦች፣ አቃፊዎች እና ሸካራዎች ዝጋ — ሌላ ጨዋታ ከመምረጥዎ በፊት",
 "left.archInfo": "{a} ማህ. · {n} ሞዴሎች",

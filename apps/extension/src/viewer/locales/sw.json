@@ -78,6 +78,8 @@
 "left.resources": "Rasilimali",
 "left.search": "Tafuta rasilimali (k.m. door)",
 "left.list": "Modeli katika kumbukumbu na folda zilizofunguliwa",
+"left.hintMore": "Zaidi ▾",
+"left.hintLess": "Kunja ▴",
 "left.clear": "Futa",
 "left.clear.t": "Funga kumbukumbu, folda na maumbo yote yaliyo wazi — kabla ya kuchagua mchezo mwingine",
 "left.archInfo": "kumbukumbu {a} · modeli {n}",

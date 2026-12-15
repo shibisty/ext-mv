@@ -78,6 +78,8 @@
 "left.resources": "Resursi",
 "left.search": "Pretraži resurse (npr. door)",
 "left.list": "Modeli u otvorenim arhivama i mapama",
+"left.hintMore": "Više ▾",
+"left.hintLess": "Sažmi ▴",
 "left.clear": "Očisti",
 "left.clear.t": "Zatvori sve otvorene arhive, mape i teksture — prije odabira druge igre",
 "left.archInfo": "{a} arh. · {n} modela",

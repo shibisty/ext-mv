@@ -78,6 +78,8 @@
 "left.resources": "Ištekliai",
 "left.search": "Ieškoti išteklių (pvz., door)",
 "left.list": "Modeliai atidarytuose archyvuose ir aplankuose",
+"left.hintMore": "Daugiau ▾",
+"left.hintLess": "Sutraukti ▴",
 "left.clear": "Išvalyti",
 "left.clear.t": "Uždaryti visus atvertus archyvus, aplankus ir tekstūras — prieš renkantis kitą žaidimą",
 "left.archInfo": "{a} arch. · {n} model.",

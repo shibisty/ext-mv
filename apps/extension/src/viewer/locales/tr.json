@@ -78,6 +78,8 @@
 "left.resources": "Kaynaklar",
 "left.search": "Kaynaklarda ara (ör. door)",
 "left.list": "Açık arşiv ve klasörlerdeki modeller",
+"left.hintMore": "Daha fazla ▾",
+"left.hintLess": "Daralt ▴",
 "left.clear": "Temizle",
 "left.clear.t": "Açık tüm arşivleri, klasörleri ve dokuları kapat — başka bir oyun seçmeden önce",
 "left.archInfo": "{a} arş. · {n} model",

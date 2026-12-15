@@ -78,6 +78,8 @@
 "left.resources": "Resurse",
 "left.search": "Caută în resurse (ex. door)",
 "left.list": "Modele din arhivele și folderele deschise",
+"left.hintMore": "Mai mult ▾",
+"left.hintLess": "Restrânge ▴",
 "left.clear": "Golește",
 "left.clear.t": "Închide toate arhivele, folderele și texturile deschise — înainte de a alege alt joc",
 "left.archInfo": "{a} arh. · {n} modele",

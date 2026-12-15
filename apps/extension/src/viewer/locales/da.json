@@ -78,6 +78,8 @@
 "left.resources": "Ressourcer",
 "left.search": "Søg i ressourcer (f.eks. door)",
 "left.list": "Modeller i åbnede arkiver og mapper",
+"left.hintMore": "Mere ▾",
+"left.hintLess": "Skjul ▴",
 "left.clear": "Ryd",
 "left.clear.t": "Luk alle åbne arkiver, mapper og teksturer — før du vælger et andet spil",
 "left.archInfo": "{a} ark. · {n} modeller",

@@ -58,9 +58,14 @@ label.rng{display:flex;align-items:center;gap:6px}label.rng span{min-width:36px;
 #left,#right{background:var(--panel);min-height:0;min-width:0;overflow:hidden;overflow:clip;display:flex;flex-direction:column;padding:8px}
 #left{border-inline-end:1px solid var(--border)}
 #left h2{margin-top:10px}
+/* длинная подсказка пресета свёрнута до 4 строк; панель прокручивается, если окно низкое — кнопки и список не уходят за край */
+#left{overflow-y:auto}
+#fmtHint.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}
+#btnHint{align-self:flex-start;background:none;border:0;padding:0 0 2px;color:#7fb3ff;cursor:pointer;font-size:calc(12px * var(--fs,1))}
+#btnHint:hover{text-decoration:underline}
 #left h2.row{display:flex;align-items:center;gap:6px}#btnClear{margin-left:auto;padding:1px 8px;font-size:calc(11px * var(--fs,1));text-transform:none;letter-spacing:0;font-weight:400}
 /* длинные пути: список растёт по содержимому, прокрутка по обеим осям — у обёртки */
-#archBox{flex:1;min-height:120px;overflow:auto;border:1px solid var(--border);border-radius:4px}
+#archBox{flex:1 0 auto;min-height:160px;height:0;overflow:auto;border:1px solid var(--border);border-radius:4px}
 #archList{display:block;min-width:100%;min-height:100%;border:0;overflow:hidden;font-size:calc(12px * var(--fs,1))}
 #archList option{white-space:pre;padding-inline-end:8px}
 #right{border-inline-start:1px solid var(--border);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:30% minmax(0,1fr) minmax(0,1fr);gap:8px}

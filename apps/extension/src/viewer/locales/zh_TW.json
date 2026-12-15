@@ -78,6 +78,8 @@
 "left.resources": "資源",
 "left.search": "搜尋資源（例如 door）",
 "left.list": "已開啟的封存檔與資料夾中的模型",
+"left.hintMore": "展開 ▾",
+"left.hintLess": "收合 ▴",
 "left.clear": "清除",
 "left.clear.t": "關閉所有已開啟的封存檔、資料夾與材質——在選擇其他遊戲之前",
 "left.archInfo": "{a} 個封存檔 · {n} 個模型",

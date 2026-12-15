@@ -78,6 +78,8 @@
 "left.resources": "Ressourcen",
 "left.search": "Ressourcen durchsuchen (z. B. door)",
 "left.list": "Modelle in geöffneten Archiven und Ordnern",
+"left.hintMore": "Mehr ▾",
+"left.hintLess": "Weniger ▴",
 "left.clear": "Leeren",
 "left.clear.t": "Alle geöffneten Archive, Ordner und Texturen schließen — bevor Sie ein anderes Spiel wählen",
 "left.archInfo": "{a} Arch. · {n} Modelle",

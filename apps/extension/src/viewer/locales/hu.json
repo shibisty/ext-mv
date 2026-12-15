@@ -78,6 +78,8 @@
 "left.resources": "Erőforrások",
 "left.search": "Erőforrások keresése (pl. door)",
 "left.list": "Modellek a megnyitott archívumokban és mappákban",
+"left.hintMore": "Több ▾",
+"left.hintLess": "Kevesebb ▴",
 "left.clear": "Ürítés",
 "left.clear.t": "Az összes megnyitott archívum, mappa és textúra bezárása — másik játék választása előtt",
 "left.archInfo": "{a} arch. · {n} modell",

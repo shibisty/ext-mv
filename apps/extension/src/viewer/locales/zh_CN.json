@@ -78,6 +78,8 @@
 "left.resources": "资源",
 "left.search": "搜索资源（例如 door）",
 "left.list": "已打开的归档和文件夹中的模型",
+"left.hintMore": "展开 ▾",
+"left.hintLess": "收起 ▴",
 "left.clear": "清空",
 "left.clear.t": "关闭所有已打开的归档、文件夹和纹理——在选择其他游戏之前",
 "left.archInfo": "{a} 个归档 · {n} 个模型",

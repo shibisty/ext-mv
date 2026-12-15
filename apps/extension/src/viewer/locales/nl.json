@@ -78,6 +78,8 @@
 "left.resources": "Bronnen",
 "left.search": "Bronnen zoeken (bijv. door)",
 "left.list": "Modellen in geopende archieven en mappen",
+"left.hintMore": "Meer ▾",
+"left.hintLess": "Minder ▴",
 "left.clear": "Wissen",
 "left.clear.t": "Alle geopende archieven, mappen en texturen sluiten — voordat u een ander spel kiest",
 "left.archInfo": "{a} arch. · {n} modellen",

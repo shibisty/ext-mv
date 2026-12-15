@@ -78,6 +78,8 @@
 "left.resources": "Ressources",
 "left.search": "Rechercher des ressources (ex. door)",
 "left.list": "Modèles des archives et dossiers ouverts",
+"left.hintMore": "Plus ▾",
+"left.hintLess": "Réduire ▴",
 "left.clear": "Vider",
 "left.clear.t": "Fermer tous les archives, dossiers et textures ouverts — avant de choisir un autre jeu",
 "left.archInfo": "{a} arch. · {n} modèles",

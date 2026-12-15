@@ -78,6 +78,8 @@
 "left.resources": "Tài nguyên",
 "left.search": "Tìm tài nguyên (vd: door)",
 "left.list": "Mô hình trong các kho lưu trữ và thư mục đã mở",
+"left.hintMore": "Thêm ▾",
+"left.hintLess": "Thu gọn ▴",
 "left.clear": "Xóa",
 "left.clear.t": "Đóng mọi kho lưu trữ, thư mục và texture đang mở — trước khi chọn trò chơi khác",
 "left.archInfo": "{a} kho · {n} mô hình",

@@ -78,6 +78,8 @@
 "left.resources": "Resursi",
 "left.search": "Meklēt resursos (piem., door)",
 "left.list": "Modeļi atvērtajos arhīvos un mapēs",
+"left.hintMore": "Vairāk ▾",
+"left.hintLess": "Sakļaut ▴",
 "left.clear": "Notīrīt",
 "left.clear.t": "Aizvērt visus atvērtos arhīvus, mapes un tekstūras — pirms citas spēles izvēles",
 "left.archInfo": "{a} arh. · {n} modeļi",

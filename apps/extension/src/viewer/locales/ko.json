@@ -78,6 +78,8 @@
 "left.resources": "리소스",
 "left.search": "리소스 검색(예: door)",
 "left.list": "열린 아카이브와 폴더의 모델",
+"left.hintMore": "더 보기 ▾",
+"left.hintLess": "접기 ▴",
 "left.clear": "비우기",
 "left.clear.t": "열려 있는 아카이브, 폴더, 텍스처를 모두 닫습니다 — 다른 게임을 고르기 전에",
 "left.archInfo": "아카이브 {a} · 모델 {n}",

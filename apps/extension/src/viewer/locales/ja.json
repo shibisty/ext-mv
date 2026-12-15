@@ -78,6 +78,8 @@
 "left.resources": "リソース",
 "left.search": "リソースを検索 (例: door)",
 "left.list": "開いたアーカイブとフォルダー内のモデル",
+"left.hintMore": "もっと見る ▾",
+"left.hintLess": "折りたたむ ▴",
 "left.clear": "クリア",
 "left.clear.t": "開いているアーカイブ・フォルダー・テクスチャをすべて閉じる（別のゲームを選ぶ前に）",
 "left.archInfo": "アーカイブ {a} · モデル {n}",

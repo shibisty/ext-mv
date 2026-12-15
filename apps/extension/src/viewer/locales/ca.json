@@ -78,6 +78,8 @@
 "left.resources": "Recursos",
 "left.search": "Cerca recursos (p. ex. door)",
 "left.list": "Models dels arxius i carpetes oberts",
+"left.hintMore": "Més ▾",
+"left.hintLess": "Redueix ▴",
 "left.clear": "Neteja",
 "left.clear.t": "Tanca tots els arxius, carpetes i textures oberts — abans de triar un altre joc",
 "left.archInfo": "{a} arx. · {n} models",

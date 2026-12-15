@@ -78,6 +78,8 @@
 "left.resources": "Zdroje",
 "left.search": "Hľadať v zdrojoch (napr. door)",
 "left.list": "Modely v otvorených archívoch a priečinkoch",
+"left.hintMore": "Viac ▾",
+"left.hintLess": "Zbaliť ▴",
 "left.clear": "Vyčistiť",
 "left.clear.t": "Zavrieť všetky otvorené archívy, priečinky a textúry — pred výberom inej hry",
 "left.archInfo": "{a} arch. · {n} modelov",

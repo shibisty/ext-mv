@@ -78,6 +78,8 @@
 "left.resources": "Sumber daya",
 "left.search": "Cari sumber daya (mis. door)",
 "left.list": "Model di arsip dan folder yang dibuka",
+"left.hintMore": "Selengkapnya ▾",
+"left.hintLess": "Ciutkan ▴",
 "left.clear": "Bersihkan",
 "left.clear.t": "Tutup semua arsip, folder, dan tekstur yang terbuka — sebelum memilih game lain",
 "left.archInfo": "{a} arsip · {n} model",

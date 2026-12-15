@@ -115,6 +115,7 @@ function applyPreset(p: GamePreset): void {
   $('gameTitle').textContent = x.title;
   button('btnGame').dataset.preset = p.id;
   $('fmtHint').textContent = x.hint;
+  setHintOpen(false);
   input('fileModel').accept = exts.map((e) => '.' + e).join(',');
   input('fileModel').multiple = true; // спутники: .mtl/.bin (assimp), .vvd/.vtx (Source), *T.mdl (GoldSrc)
   const hasMotions = motionExts.length > 0 || !!ui.motionAny;
@@ -129,6 +130,17 @@ function applyPreset(p: GamePreset): void {
   prefSet(PREF_KEY, p.id);
   refreshArchList();
 }
+// подсказка пресета: свёрнута до 4 строк, «Подробнее» раскрывает её целиком
+function setHintOpen(open: boolean): void {
+  const hint = $('fmtHint'), btn = button('btnHint');
+  hint.classList.toggle('clamp', !open);
+  btn.textContent = t(open ? 'left.hintLess' : 'left.hintMore');
+  btn.setAttribute('aria-expanded', String(open));
+  // кнопка нужна, только если текст не помещается в 4 строки
+  btn.hidden = !open && hint.scrollHeight <= hint.clientHeight + 1;
+}
+button('btnHint').onclick = () => setHintOpen($('fmtHint').classList.contains('clamp'));
+new ResizeObserver(() => { if ($('fmtHint').classList.contains('clamp')) setHintOpen(false); }).observe($('fmtHint'));
 session.on('preset', applyPreset);
 
 // ---------- модель, текстуры, анимации ----------
